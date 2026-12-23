@@ -1,0 +1,181 @@
+{% extends 'main/base.html' %}
+
+
+{% block content %}
+
+{% comment %} <div class="container">
+    <div class="js-masonry grid">
+        <div data-masonry='{"percentPosition": true}' class='row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4'
+            id="painting_container">
+        </div>
+    </div>
+</div> {% endcomment %}
+<section class="home-gallery" aria-label="Artwork gallery">
+    <div id="painting_container" class="painting-grid"></div>
+</section>
+
+{% endblock %}
+{% comment %} 
+{% block script %}
+
+<script>
+    $(document).ready(function () {
+        var each_load = 15;
+        var start_from = 0;
+        var action = 'inactive'
+
+        function load_post_data(each_load, start_from) {
+            $.ajax({
+                url: 'fetch_category/',
+                method: 'GET',
+                data: {
+                    each_load: each_load,
+                    start_from: start_from
+                },
+                caches: false,
+                success: function (response) {
+                    $('#painting_container').append(response);
+                    if (response == "") {
+                        action = 'active';
+                    } else {
+                        action = 'inactive';
+                    }
+                    var msnry = new Masonry('.row', {
+                        itemSelector: '.grid-item',
+                        percentPosition: true
+                    });
+                    var $grid = document.querySelector('.row');
+                    var $images = $grid.querySelectorAll('.card img');
+                    $images.forEach(function (el) {
+                        el.addEventListener('load', function () {
+                            msnry.layout();
+                        });
+                    });
+                }
+            })
+        }
+
+        if (action == 'inactive') {
+            action = 'active',
+                load_post_data(each_load, start_from)
+        }
+        $(window).scroll(function () {
+            if ($(window).scrollTop() + $(window).height() > $('#painting_container').height() &&
+                action ==
+                'inactive') {
+                action = 'active';
+                start_from = start_from + each_load;
+                setTimeout(function () {
+                    load_post_data(each_load, start_from);
+                }, 1000)
+            }
+        })
+    })
+</script>
+
+{% endblock %} {% endcomment %}
+
+
+{% block script %}
+<script>
+    $(document).ready(function () {
+        const grid = document.querySelector("#painting_container");
+
+        if (!grid) return;
+
+        const eachLoad = 15;
+        let startFrom = 0;
+        let isLoading = false;
+        let hasMore = true;
+
+        const msnry = new Masonry(grid, {
+            itemSelector: ".grid-item",
+            percentPosition: true,
+            transitionDuration: "0.2s"
+        });
+
+        function loadPostData() {
+            if (isLoading || !hasMore) return;
+
+            isLoading = true;
+
+            $.ajax({
+                url: "{% url 'fetch_category' %}",
+                method: "GET",
+                data: {
+                    each_load: eachLoad,
+                    start_from: startFrom
+                },
+                cache: false,
+
+                success: function (response) {
+                    const temp = document.createElement("div");
+                    temp.innerHTML = response;
+
+                    const newItems = Array.from(temp.children).filter(
+                        item => item.classList.contains("grid-item")
+                    );
+
+                    if (newItems.length === 0) {
+                        hasMore = false;
+                        return;
+                    }
+
+                    newItems.forEach(item => {
+                        grid.appendChild(item);
+                    });
+
+                    msnry.appended(newItems);
+
+                    newItems.forEach(item => {
+                        const img = item.querySelector("img");
+
+                        if (!img) return;
+
+                        if (img.complete) {
+                            msnry.layout();
+                        } else {
+                            img.addEventListener("load", () => {
+                                msnry.layout();
+                            }, { once: true });
+
+                            img.addEventListener("error", () => {
+                                msnry.layout();
+                            }, { once: true });
+                        }
+                    });
+
+                    {% comment %} startFrom += newItems.length; {% endcomment %}
+                    startFrom += eachLoad;
+                },
+
+                error: function () {
+                    console.error("Unable to load more paintings.");
+                },
+
+                complete: function () {
+                    isLoading = false;
+                }
+            });
+        }
+
+        // Load the initial artwork.
+        loadPostData();
+
+        // Load more artwork as the user approaches the bottom.
+        $(window).on("scroll", function () {
+            if (!hasMore || isLoading) return;
+
+            const gridBottom =
+                grid.getBoundingClientRect().bottom + window.scrollY;
+
+            const scrollPosition =
+                window.scrollY + window.innerHeight;
+
+            if (scrollPosition >= gridBottom - 600) {
+                loadPostData();
+            }
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% comment %} {% for paint in object_list %}
+<div class="grid-item" data-aos="zoom-in" data-aos-delay="200" data-aos-duration="1000">
+    <div class="card paint-img">
+        <a href="{{ paint.get_absolute_url }}">
+            <img class="card-img" src="{{ paint.painting.url }}" alt="Card image cap">
+        </a>
+    </div>
+</div>
+{% endfor %} {% endcomment %}
+
+
+{% for paint in object_list %}
+<div class="grid-item">
+    <article class="paint-card">
+        <a href="{{ paint.get_absolute_url }}" class="paint-card-link">
+            <div class="paint-card-image">
+                <img
+                    src="{{ paint.painting.url }}"
+                    alt="{{ paint.title }}{% if paint.artist_name %} by {{ paint.artist_name }}{% endif %}"
+                    loading="lazy"
+                >
+            </div>
+
+            {% comment %} <div class="paint-card-info">
+                <h3>{{ paint.title }}</h3>
+
+                {% if paint.artist_name %}
+                <p>{{ paint.artist_name }}</p>
+                {% endif %}
+            </div> {% endcomment %}
+        </a>
+    </article>
+</div>
+{% endfor %}
