@@ -257,6 +257,17 @@
   .grid-item {
     width: 50%;
   }
+  .home-intro {
+    padding: 34px 8px 28px;
+  }
+
+  .home-intro h1 {
+    letter-spacing: -0.8px;
+  }
+
+  .home-intro p {
+    font-size: 15px;
+  }
 }
 
 @media (max-width: 425px) {
@@ -340,9 +351,9 @@
     width: 40% !important;
     display: block;
   }
-  #painting_container {
+  /* #painting_container {
     margin-top: -25px;
-  }
+  } */
 }
 
 @media (max-width: 320px) {
@@ -376,6 +387,15 @@
   .settings button {
     display: block;
     width: 100%;
+  }
+  .category-navigation {
+    margin-bottom: 18px;
+    gap: 8px;
+  }
+
+  .category-chip {
+    padding: 9px 15px;
+    font-size: 13px;
   }
 }
 

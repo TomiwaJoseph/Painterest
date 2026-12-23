@@ -104,6 +104,7 @@ def category_fetch(request):
 
     return render(request, 'main/more_index_pics.html', context)
 
+
 def mark_single_as_read(request):
     notif_id = request.GET.get('notif_id')
     get_notif = Action.objects.get(id=notif_id)
@@ -119,37 +120,30 @@ def mark_all_as_read(request):
     return HttpResponse('Success')
 
 
-# = = = = = = = = = = = = 
+# = = = = = = = = = = = =
 # Ajax requests ends here
-# = = = = = = = = = = = = 
+# = = = = = = = = = = = =
 
-
-# def index(request):
-#     global no_category_selected, auth_all_painting
-
-#     if request.user.is_authenticated:
-#         logged_user = Profile.objects.get(user=request.user).feed_tuner.all()
-#         all_slugs = [i.slug for i in logged_user]
-#         if not all_slugs:
-#             no_category_selected = list(Paintings.objects.all())
-#             random.shuffle(no_category_selected)
-#         else:
-#             auth_all_painting = []
-
-#             for i in range(len(all_slugs)):
-#                 tagg = get_object_or_404(Tag, slug=all_slugs[i])
-#                 object_list = Paintings.objects.filter(tags__in=[tagg]).all()
-#                 auth_all_painting.extend(list(object_list))
-
-#             # Shuffle all the user's feeds category paintings
-#             random.shuffle(auth_all_painting)
-#     else:
-#         no_category_selected = list(Paintings.objects.all())
-#         random.shuffle(no_category_selected)
-#     return render(request, 'main/index.html')
 
 def index(request):
-    if request.user.is_authenticated:
+    selected_category = request.GET.get('category', '').strip()
+
+    # Validate the selected category against existing tags.
+    selected_tag = Tag.objects.filter(
+        slug=selected_category
+    ).first() if selected_category else None
+
+    # Only retain valid category selections.
+    selected_category = selected_tag.slug if selected_tag else ""
+
+    if selected_tag:
+        painting_ids = list(
+            Paintings.objects.filter(
+                tags__slug=selected_tag.slug
+            ).distinct().values_list('pk', flat=True)
+        )
+
+    elif request.user.is_authenticated:
         logged_user = Profile.objects.get(
             user=request.user
         ).feed_tuner.all()
@@ -160,11 +154,9 @@ def index(request):
 
         if all_slugs:
             painting_ids = list(
-                Paintings.objects
-                .filter(tags__slug__in=all_slugs)
-                .order_by()
-                .values_list('pk', flat=True)
-                .distinct()
+                Paintings.objects.filter(
+                    tags__slug__in=all_slugs
+                ).distinct().values_list('pk', flat=True)
             )
         else:
             painting_ids = list(
@@ -176,13 +168,34 @@ def index(request):
             Paintings.objects.values_list('pk', flat=True)
         )
 
-    # Shuffle once, not on every AJAX request.
     random.shuffle(painting_ids)
 
-    # Keep this feed separate from other users' feeds.
     request.session['homepage_feed_ids'] = painting_ids
 
-    return render(request, 'main/index.html')
+    categories = Tag.objects.filter(
+        pk__in=Paintings.tags.through.objects.values_list(
+            'tag_id', flat=True
+        )
+    ).distinct().order_by('name')
+
+    # Determine the active category explicitly.
+    for category in categories:
+        category.is_active = (
+            selected_tag is not None
+            and category.pk == selected_tag.pk
+        )
+
+    print()
+    print(
+        f"DEBUG: Selected Category: {selected_category}, "
+        f"Selected Tag: {selected_tag}, "
+    )
+    print()
+
+    return render(request, 'main/index.html', {
+        'categories': categories,
+        'selected_category': selected_category,
+    })
 
 
 def about(request):

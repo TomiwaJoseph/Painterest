@@ -348,8 +348,111 @@ nav .dropdown:hover .dropdown-content {
   cursor: zoom-in;
 } */
 
+/* Homepage introduction */
+
+.home-intro {
+  padding: 28px 8px 38px;
+}
+
+.home-intro-content {
+  max-width: 720px;
+}
+
+.home-intro-eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--color-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.home-intro h1 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: clamp(34px, 4.5vw, 56px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+
+.home-intro h1 span {
+  color: var(--color-accent);
+}
+
+.home-intro p {
+  max-width: 540px;
+  margin: 16px 0 0;
+  color: var(--color-muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* Category navigation */
+
+.category-navigation {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 0 0 24px;
+  padding: 4px 8px 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.category-navigation::-webkit-scrollbar {
+  display: none;
+}
+
+.category-chip {
+  flex: 0 0 auto;
+  padding: 10px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 30px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* .category-chip:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+} */
+
+/* .category-chip.active {
+  border-color: var(--color-text);
+  background: var(--color-text);
+  color: #fff;
+} */
+
+.category-chip:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.category-chip.active:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: #fff;
+}
+
+.category-chip.active {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #fff;
+  font-weight: 600;
+}
+
 /* Artwork gallery */
 
+.home-gallery {
+  width: 100%;
+}
 #painting_container {
   width: 100%;
 }
@@ -362,23 +465,24 @@ nav .dropdown:hover .dropdown-content {
 .paint-card {
   height: 100%;
   overflow: hidden;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  transition: transform 0.25s ease;
 }
 
 .paint-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
 }
 
 .paint-card-link {
   display: block;
+  cursor: zoom-in;
 }
 
 .paint-card-image {
   overflow: hidden;
+  border-radius: 8px;
   background: #f0eeeb;
 }
 
@@ -387,14 +491,14 @@ nav .dropdown:hover .dropdown-content {
   width: 100%;
   height: auto;
   padding: 0;
-  border-radius: 0;
-  transition: transform 0.35s ease;
+  border-radius: 8px;
+  transition: transform 0.4s ease;
 }
 
 .paint-card:hover .paint-card-image img {
   transform: scale(1.025);
 }
-
+/* 
 .paint-card-info {
   padding: 14px 16px 16px;
 }
@@ -411,7 +515,7 @@ nav .dropdown:hover .dropdown-content {
   margin: 5px 0 0;
   color: var(--color-muted);
   font-size: 14px;
-}
+} */
 
 /* <--------- Register and Login Forms ----------> */
 .content-section {

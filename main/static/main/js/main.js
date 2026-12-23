@@ -7,7 +7,7 @@ $(document).ready(function () {
   const openIcon = document.getElementById("openOrClose");
   const navMenu = document.getElementById("the-nav-menu");
 
-  const allNavbarLinks = document.querySelectorAll("nav a");
+  const allNavbarLinks = document.querySelectorAll("#the-nav-menu a");
   let navbarLinksTotalCount = allNavbarLinks.length;
 
   openIcon.addEventListener("click", function () {
@@ -39,10 +39,13 @@ $(document).ready(function () {
     }
   });
 
-  $("a.active").removeClass("active");
-  $('a[href="' + location.pathname + '"]')
-    .closest("a")
-    .addClass("active");
+  // $("a.active").removeClass("active");
+  // $('a[href="' + location.pathname + '"]')
+  //   .closest("a")
+  //   .addClass("active");
+
+  $("#the-nav-menu a.active").removeClass("active");
+  $('#the-nav-menu a[href="' + location.pathname + '"]').addClass("active");
 
   $("#followers").addClass("active");
   $("#flwr_div").show();

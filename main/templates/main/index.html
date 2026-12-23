@@ -3,77 +3,46 @@
 
 {% block content %}
 
-{% comment %} <div class="container">
-    <div class="js-masonry grid">
-        <div data-masonry='{"percentPosition": true}' class='row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4'
-            id="painting_container">
-        </div>
+<section class="home-intro" aria-labelledby="home-heading">
+    <div class="home-intro-content">
+        <span class="home-intro-eyebrow">A WORLD OF ART</span>
+
+        <h1 id="home-heading">
+            Discover art that <span>moves you.</span>
+        </h1>
+
+        <p>
+            Explore paintings, discover creative perspectives,
+            and find inspiration in the work of artists.
+        </p>
     </div>
-</div> {% endcomment %}
+</section>
+
+<nav class="category-navigation" aria-label="Explore artwork categories">
+    <a
+        href="{% url 'index' %}"
+        class="category-chip{% if not selected_category %} active{% endif %}"
+        {% if not selected_category %}aria-current="page"{% endif %}
+    >
+        All
+    </a>
+
+    {% for category in categories %}
+        <a
+            href="{% url 'index' %}?category={{ category.slug }}"
+            class="category-chip{% if selected_category == category.slug %} active{% endif %}"
+            {% if selected_category == category.slug %}aria-current="page"{% endif %}
+        >
+            {{ category.name }}
+        </a>
+    {% endfor %}
+</nav>
+
 <section class="home-gallery" aria-label="Artwork gallery">
     <div id="painting_container" class="painting-grid"></div>
 </section>
 
 {% endblock %}
-{% comment %} 
-{% block script %}
-
-<script>
-    $(document).ready(function () {
-        var each_load = 15;
-        var start_from = 0;
-        var action = 'inactive'
-
-        function load_post_data(each_load, start_from) {
-            $.ajax({
-                url: 'fetch_category/',
-                method: 'GET',
-                data: {
-                    each_load: each_load,
-                    start_from: start_from
-                },
-                caches: false,
-                success: function (response) {
-                    $('#painting_container').append(response);
-                    if (response == "") {
-                        action = 'active';
-                    } else {
-                        action = 'inactive';
-                    }
-                    var msnry = new Masonry('.row', {
-                        itemSelector: '.grid-item',
-                        percentPosition: true
-                    });
-                    var $grid = document.querySelector('.row');
-                    var $images = $grid.querySelectorAll('.card img');
-                    $images.forEach(function (el) {
-                        el.addEventListener('load', function () {
-                            msnry.layout();
-                        });
-                    });
-                }
-            })
-        }
-
-        if (action == 'inactive') {
-            action = 'active',
-                load_post_data(each_load, start_from)
-        }
-        $(window).scroll(function () {
-            if ($(window).scrollTop() + $(window).height() > $('#painting_container').height() &&
-                action ==
-                'inactive') {
-                action = 'active';
-                start_from = start_from + each_load;
-                setTimeout(function () {
-                    load_post_data(each_load, start_from);
-                }, 1000)
-            }
-        })
-    })
-</script>
-
-{% endblock %} {% endcomment %}
 
 
 {% block script %}
