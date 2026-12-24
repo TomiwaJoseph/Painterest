@@ -34,17 +34,23 @@
       {% endif %}
 
       {% if painter.profile.website_url %}
-      <a href="{{ user.profile.website_url }}" target="blank" id="web_url"
-        class="text-danger">{{ user.profile.website_url }}</a>
+      <a href="{{ painter.profile.website_url }}" target="blank" id="web_url"
+        class="text-danger">{{ painter.profile.website_url }}</a>
       {% endif %}
 
       {% if user != painter %}
-      {% if user not in painter.followers.all %}
-      <a href="{% url 'follow' painter %}" class="category">Follow</a>
-      {% else %}
-      <a href="{% url 'unfollow' painter %}" class="category">Unfollow</a>
-      {% endif %}
-      <button id="send_button" class="category btn">Message</button>
+        {% if user not in painter.followers.all %}
+          <form method="POST" action="{% url 'follow' painter %}">
+            {% csrf_token %}
+            <button type="submit" class="category">Follow</button>
+          </form>
+        {% else %}
+        <form method="POST" action="{% url 'unfollow' painter %}">
+          {% csrf_token %}
+          <button type="submit" class="category">Unfollow</button>
+        </form>
+        {% endif %}
+        <button id="send_button" class="category btn">Message</button>
       {% endif %}
 
       <div id="message_div" class="mt-4">

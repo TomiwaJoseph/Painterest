@@ -1,60 +1,3 @@
-/* @media only screen and (max-width: 950px) {
-  nav {
-    padding: 0.5rem 40px;
-  }
-}
-@media only screen and (max-width: 480px) {
-  nav {
-    padding: 0.5rem 20px;
-  }
-} */
-
-/* @media only screen and (max-width: 768px) {
-  .nav-menu.active {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    top: 10vh;
-    height: 90vh;
-    left: 0;
-    position: absolute;
-    background: #e6e6e6;
-    text-align: center;
-    z-index: 10 !important;
-  }
-  nav .nav-menu {
-    display: none;
-  }
-  .nav-menu.active .mobile-links {
-    display: block;
-  }
-  nav .mobile-icons {
-    display: block;
-  }
-  nav .mobile-icons .fa {
-    font-size: 24px;
-    color: #dc3545;
-  }
-  nav .mobile-links a {
-    font-size: 24px;
-    color: #dc3545;
-    padding: 30px 20px;
-  }
-  .desktop-links {
-    gap: 3px;
-    row-gap: 10px;
-    flex-wrap: wrap;
-  }
-  .desktop-links .nav-link {
-    padding: 0.5rem 20px;
-  }
-  .mobile-links {
-    margin-top: 10px;
-  }
-} */
-
 @media only screen and (max-width: 768px) {
   .the-navbar {
     padding: 0 24px;
@@ -206,8 +149,14 @@
   #all_filter_section p {
     margin-left: 0px !important;
   }
-  #slct_fld {
+  /* #slct_fld {
     margin-top: -70px !important;
+  } */
+
+  .save-folder-options {
+    display: flex;
+    flex-direction: column;
+    margin-top: 30px;
   }
   #home-feed h3 {
     margin-top: -40px !important;
@@ -251,6 +200,9 @@
   .grid-item {
     width: 33.3333%;
   }
+  .collections-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 767px) {
@@ -267,6 +219,28 @@
 
   .home-intro p {
     font-size: 15px;
+  }
+  .collections-page {
+    margin-top: 35px;
+  }
+
+  .collections-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .collections-header h1 {
+    font-size: 32px;
+  }
+
+  .collections-create-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .collections-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
   }
 }
 
@@ -314,9 +288,9 @@
   .settings .btn {
     width: 100%;
   }
-  #profile {
+  /* #profile {
     margin-bottom: 10px;
-  }
+  } */
   #notif_justify h2 {
     display: inline;
     margin-bottom: 0;
@@ -354,6 +328,37 @@
   /* #painting_container {
     margin-top: -25px;
   } */
+  .collections-page {
+    padding: 0 15px;
+  }
+
+  .collections-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .collection-preview {
+    aspect-ratio: 1.25 / 1;
+  }
+  .collection-detail-page {
+    margin-top: 30px;
+    padding: 0 15px;
+  }
+
+  .collection-detail-title-row h1 {
+    font-size: 29px;
+  }
+
+  .collection-artwork-grid {
+    gap: 12px;
+  }
+
+  .collection-artwork-overlay {
+    display: none;
+  }
+
+  .collection-viewer .modal-body {
+    padding: 10px;
+  }
 }
 
 @media (max-width: 320px) {
@@ -405,5 +410,312 @@
     -ms-flex: 0 0 50% !important;
     flex: 0 0 50% !important;
     max-width: 50% !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .artwork-detail {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.9fr);
+    gap: 28px;
+  }
+
+  .artwork-image-wrap {
+    padding: 12px;
+  }
+  .collection-artwork-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .collection-detail-title-row h1 {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 480px) {
+  .artwork-actions {
+    gap: 8px;
+  }
+
+  .artwork-action {
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+
+  .artwork-tabs {
+    gap: 6px;
+  }
+
+  .artwork-tabs .utils {
+    padding: 9px 7px;
+    font-size: 11px;
+  }
+
+  .artwork-try-prompt {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .artwork-try-prompt button {
+    width: 100%;
+  }
+
+  .comment-header .date_created {
+    width: 100%;
+    margin-left: 41px;
+  }
+  .artwork-detail {
+    margin-top: 22px;
+  }
+
+  .artwork-image {
+    max-height: min(68dvh, 600px);
+  }
+
+  .artwork-community {
+    padding: 20px 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .similar-gallery .grid-item {
+    width: 50%;
+  }
+  .artwork-detail {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    margin-top: 30px;
+    margin-bottom: 50px;
+  }
+
+  .artwork-image-wrap {
+    padding: 10px;
+  }
+
+  .artwork-image {
+    max-height: min(72dvh, 700px);
+  }
+
+  .artwork-tries-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .similar-artworks {
+    margin-top: 45px;
+  }
+
+  .similar-artworks-heading {
+    margin-bottom: 20px;
+  }
+
+  .similar-artworks-heading h2 {
+    font-size: 26px;
+  }
+  .collection-detail-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .collection-delete-btn {
+    align-self: flex-start;
+  }
+
+  .collection-artwork-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==============================
+   Settings page responsive
+============================== */
+
+@media (max-width: 991px) {
+  .settings-page {
+    max-width: 850px;
+  }
+
+  .feed-category-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .settings-page {
+    margin-top: 30px;
+    margin-bottom: 60px;
+    padding: 0 16px;
+  }
+
+  .settings-header {
+    margin-bottom: 25px;
+  }
+
+  .settings-navigation {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 6px;
+    width: 100%;
+    padding: 5px;
+    box-sizing: border-box;
+  }
+
+  .settings-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 6px;
+    text-align: center;
+    white-space: nowrap;
+    box-sizing: border-box;
+  }
+
+  .settings-panel-heading h2 {
+    font-size: 22px;
+  }
+
+  .settings-form-card,
+  .feed-tuner-form {
+    padding: 20px;
+  }
+
+  .feed-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
+  }
+
+  .feed-tuner-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .feed-tuner-footer .settings-save-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .settings-page {
+    padding: 0 12px;
+  }
+
+  .settings-header h1 {
+    font-size: 32px;
+  }
+
+  .settings-header p,
+  .settings-panel-heading p {
+    font-size: 14px;
+  }
+
+  .settings-form-card,
+  .feed-tuner-form {
+    padding: 16px;
+  }
+
+  .feed-category-grid {
+    gap: 17px 10px;
+  }
+
+  .feed-category-name {
+    font-size: 13px;
+  }
+
+  .settings-form-actions .settings-save-button {
+    width: 100%;
+  }
+}
+
+/* ==============================
+   Followers and Following responsive
+============================== */
+
+@media (max-width: 991px) {
+  .connections-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .connections-page {
+    margin-top: 30px;
+    margin-bottom: 60px;
+    padding: 0 16px;
+  }
+
+  .connections-header {
+    margin-bottom: 24px;
+  }
+
+  .connections-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 6px;
+  }
+
+  .connections-tab {
+    min-width: 0;
+    width: 100%;
+    padding: 11px 8px;
+    font-size: 13px;
+  }
+
+  .connections-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .connection-card {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .connections-page {
+    padding: 0 12px;
+  }
+
+  .connections-header h1 {
+    font-size: 29px;
+  }
+
+  .connections-header p {
+    font-size: 14px;
+  }
+
+  .connections-tab {
+    gap: 6px;
+    padding: 10px 5px;
+    font-size: 12px;
+  }
+
+  .connection-avatar {
+    flex-basis: 46px;
+    width: 46px;
+    height: 46px;
+  }
+  .collection-artwork-grid {
+    gap: 10px;
+  }
+
+  .collection-detail-title-row h1 {
+    font-size: 26px;
+  }
+
+  .collection-viewer-actions {
+    flex-direction: column;
+  }
+
+  .collection-viewer-actions .btn,
+  .collection-viewer-actions form {
+    width: 100%;
+  }
+
+  .collection-viewer-actions form .btn {
+    width: 100%;
   }
 }

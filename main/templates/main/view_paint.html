@@ -1,202 +1,450 @@
+
 {% extends 'main/base.html' %}
 {% load crispy_forms_tags %}
 
-
 {% block content %}
-<div class="row">
-  <div class="col-md-6" data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000">
-    <div class="paint_det">
-      <img class="img-fluid" src="{{ object.painting.url }}" alt="" />
+
+<section class="artwork-detail">
+
+  <!-- Main artwork -->
+  <div class="artwork-visual">
+    <div class="artwork-image-wrap">
+      <img
+        src="{{ object.painting.url }}"
+        alt="{{ object.title }}"
+        class="artwork-image"
+      />
     </div>
-    <div class="mt-4">
-      {% if object.adder.profile.image.name == '90a70ab564f045a48488cd440f3b56e4-dp.jpg' %}
-      <a href="{% url 'painter_profile' object.adder %}">
-        <div class="pna d-inline-block mb-3">{{ object.adder.username.0 }}</div>
-        <span class="author mr-2 text-secondary"> {{ object.adder }}</span>
-      </a>
+  </div>
+
+  <!-- Artwork details and community -->
+  <aside class="artwork-sidebar">
+
+    <!-- Artwork information -->
+    <div class="artwork-heading">
+      <span class="section-eyebrow">ARTWORK DETAILS</span>
+
+      <h1>{{ object.title }}</h1>
+
+      {% if object.artist_name %}
+        <p class="artwork-artist">
+          Artwork by <strong>{{ object.artist_name }}</strong>
+        </p>
       {% else %}
-      <a href="{% url 'painter_profile' object.adder %}">
-        <span class="author mr-2 text-secondary">
-          <img src="{{ object.adder.profile.image.url }}" alt="{{ object.adder.username.0}}" class="img-fluid" />
-          {{ object.adder }}
-        </span>
-      </a>
+        <p class="artwork-artist">Artist unknown</p>
       {% endif %}
     </div>
-    <h4 class="text-danger mt-2">{{ object.title }}</h4>
-    {% if object.artist_name %}
-    <p class="artist-name">
-      Artist name - <span>{{ object.artist_name }}</span>
-    </p>
-    {% else %}
-    <p class="artist-name">Artist Unknown</p>
-    {% endif %}
-  </div>
 
-  <div class="col-md-6" data-aos="fade-down" data-aos-delay="200" data-aos-duration="1000">
-    <div class="row">
-      <div class="col d-flex justify-content-between">
-        {% with object.painted.all.count as total_tries %}
-        {% if total_tries == 1 %}
-        <button class="btn utils" id="tried">{{ total_tries }} Try</button>
+    <!-- Uploader -->
+    <div class="artwork-uploader">
+      <a href="{% url 'painter_profile' object.adder %}">
+
+        {% if object.adder.profile.image.name == '90a70ab564f045a48488cd440f3b56e4-dp.jpg' %}
+          <span class="pna">
+            {{ object.adder.username.0 }}
+          </span>
         {% else %}
-        <button class="btn utils" id="tried">{{ total_tries }} Tries</button>
+          <img
+            src="{{ object.adder.profile.image.url }}"
+            alt="{{ object.adder.username }}"
+          />
         {% endif %}
-        {% endwith %}
-        {% with object.paint_comments.all.count as total_comments %}
-        <button class="btn utils" id="paint_comments">
-          {{ total_comments }} Comment{{ total_comments|pluralize }}
-        </button>
-        {% endwith %}
-        <button class="btn utils" id="show_inp">Comment</button>
-      </div>
-    </div>
-    <div class="row mt-2">
-      <div class="col d-flex justify-content-center">
-        <a href="{% url 'save_paint' object.id %}" class="btn utils w-100 mr-3">Save Image</a>
-        <a href="{% url 'download_painting' object.id %}" class="btn down_but">
-          Download <i class="fa fa-download"></i>
-        </a>
-      </div>
-    </div>
 
-    <hr class="demarcate" />
-
-    <div id="tries">
-      <div class="row">
-        {% for trial in object.painted.all %}
-        <div class="col-md-3 col-4 col-sm-4">
-          <img src="{{ trial.tries.url }}" alt="" class="img-fluid" />
-        </div>
-        {% endfor %}
-      </div>
-      <hr />
-    </div>
-    <div class="mt-4" id="comments">
-      {% for comment in object.paint_comments.all %}
-      <div class="each_message content-section mb-3">
-        {% if comment.commenter.profile.image.name == 'dp.jpg' %}
-        <div class="pna d-inline-block">{{ comment.commenter.username.0 }}</div>
-        <span class="author mr-2 text-secondary">
-          {{ comment.commenter.username }}</span>
-        <span class="date_created text-danger">{{ comment.created }}</span>
-        <p class="my-2 ml-5">{{ comment.body }}</p>
-        {% else %}
-        <span class="author mr-2 text-secondary">
-          <img src="{{ comment.commenter.profile.image.url }}" alt="" class="img-fluid" />
-          {{ comment.commenter.username }}
+        <span>
+          <small>UPLOADED BY</small>
+          <strong>{{ object.adder.username }}</strong>
         </span>
-        <span class="date_created text-danger">{{ comment.created }}</span>
-        <p class="my-2 ml-5">{{ comment.body }}</p>
-        {% endif %}
-      </div>
-      {% empty %}
-      <h4>No comments yet.</h4>
-      {% endfor %}
-      <hr />
+
+      </a>
     </div>
-    <div class="mt-4" id="add_comment">
+
+    <!-- Artwork actions -->
+    <div class="artwork-actions">
+
+      <a href="{% url 'save_paint' object.id %}" class="artwork-action">
+        <i class="fa fa-bookmark-o"></i>
+        Save artwork
+      </a>
+
+      <a
+        href="{% url 'download_painting' object.id %}"
+        class="artwork-action artwork-download"
+      >
+        <i class="fa fa-download"></i>
+        Download
+      </a>
+
+    </div>
+
+    <!-- Community navigation -->
+    <div class="artwork-tabs">
+
+      {% with object.painted.all.count as total_tries %}
+        <button type="button" class="utils" id="tried">
+          {{ total_tries }}
+          {% if total_tries == 1 %}Try{% else %}Tries{% endif %}
+        </button>
+      {% endwith %}
+
+      {% with object.paint_comments.all.count as total_comments %}
+        <button type="button" class="utils" id="paint_comments">
+          {{ total_comments }}
+          Comment{{ total_comments|pluralize }}
+        </button>
+      {% endwith %}
+
+      <button type="button" class="utils" id="show_inp">
+        Comment
+      </button>
+
+    </div>
+
+    <!-- Community attempts -->
+    <div id="tries" class="artwork-community">
+
+      <h3>Community attempts</h3>
+
+      {% if object.painted.all %}
+        <div class="artwork-tries-grid">
+          {% for trial in object.painted.all %}
+            <img
+              src="{{ trial.tries.url }}"
+              alt="Artwork attempt by {{ trial.tryer.username }}"
+              loading="lazy"
+            />
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="empty-community">
+          No attempts yet. Be the first to try this artwork.
+        </p>
+      {% endif %}
+
+    </div>
+
+    <!-- Comments -->
+    <div id="comments" class="artwork-community">
+
+      <h3>Comments</h3>
+
+      {% for comment in object.paint_comments.all %}
+
+        <article class="each_message">
+
+          <div class="comment-header">
+
+            {% if comment.commenter.profile.image.name == 'dp.jpg' %}
+              <span class="pna">
+                {{ comment.commenter.username.0 }}
+              </span>
+            {% else %}
+              <img
+                src="{{ comment.commenter.profile.image.url }}"
+                alt="{{ comment.commenter.username }}"
+              />
+            {% endif %}
+
+            <strong>{{ comment.commenter.username }}</strong>
+
+            <time class="date_created">
+              {{ comment.created }}
+            </time>
+
+          </div>
+
+          <p>{{ comment.body }}</p>
+
+        </article>
+
+      {% empty %}
+
+        <p class="empty-community">No comments yet.</p>
+
+      {% endfor %}
+
+    </div>
+
+    <!-- Add comment -->
+    <div id="add_comment" class="artwork-community">
+
+      <h3>Leave a comment</h3>
+
       <form method="POST" action="{% url 'add_comment' %}">
         {% csrf_token %}
-        <input type="hidden" name="painting_id" value="{{ object.id }}" />
-        <label for="">Add comments...</label>
-        <input type="text" class="form-control my-2" name="comment" />
-        <button class="btn smaller-utils my-2">Comment</button>
-      </form>
-      <hr />
-    </div>
-    <div class="col-md-12 my-4" id="add_try">
-      <div class="content-section">
-        <form method="POST" enctype="multipart/form-data" action="{% url 'add_paint_try' %}">
-          {% csrf_token %} {{ form | crispy }}
-          <input type="hidden" name="redir" value="{{ object.id }}" />
-          <div class="form-group">
-            <button class="btn btn-outline-info log" type="submit">Add</button>
-          </div>
-        </form>
-      </div>
-      <hr />
-    </div>
-    <div class="col-12 my-4 tries-col">
-      <div class="tries-container">
-        <div class="tries-col-text">
-          <h5 class="encourage">Tried this painting?</h5>
-          <h5 class="encourage">Add a photo to show how it went</h5>
-        </div>
-        <div class="tries-col-btn">
-          <button class="btn smaller-utils add_pho">Add photo</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<hr class="demarcate" />
 
-{% if similar_paintings %}
-<div class="container">
-  <h3 class="my-4" data-aos="flip-up" data-aos-delay="200" data-aos-duration="1000">
-    More like this...
-  </h3>
-  <div class="js-masonry grid">
-    <div data-masonry='{"percentPosition": true}' class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4"
-      id="similar_paintings"></div>
+        <input
+          type="hidden"
+          name="painting_id"
+          value="{{ object.id }}"
+        />
+
+        <input
+          type="text"
+          class="form-control"
+          name="comment"
+          placeholder="Write something..."
+          maxlength="255"
+          required
+        />
+
+        <button class="smaller-utils" type="submit">
+          Post comment
+        </button>
+
+      </form>
+
+    </div>
+
+    <!-- Add artwork attempt -->
+    <div id="add_try" class="artwork-community">
+
+      <h3>Share your attempt</h3>
+
+      <form
+        method="POST"
+        enctype="multipart/form-data"
+        action="{% url 'add_paint_try' %}"
+      >
+        {% csrf_token %}
+
+        {{ form|crispy }}
+
+        <input
+          type="hidden"
+          name="redir"
+          value="{{ object.id }}"
+        />
+
+        <button class="smaller-utils" type="submit">
+          Submit attempt
+        </button>
+
+      </form>
+
+    </div>
+
+    <!-- Invite users to submit attempts -->
+    <div class="artwork-try-prompt">
+
+      <div>
+        <strong>Tried this artwork?</strong>
+        <p>Share a photo of your attempt with the community.</p>
+      </div>
+
+      <button type="button" class="smaller-utils add_pho">
+        Add photo
+      </button>
+
+    </div>
+
+  </aside>
+
+</section>
+
+
+<!-- Similar artwork -->
+{% if has_similar_paintings %}
+
+<section class="similar-artworks">
+
+  <div class="similar-artworks-heading">
+    <span class="section-eyebrow">KEEP EXPLORING</span>
+    <h2>More like this</h2>
   </div>
-</div>
-{% endif %} {% endblock %} {% block script %}
+
+  <!-- Masonry container: artwork cards are direct children -->
+  <div id="similar_paintings" class="similar-artwork-grid"></div>
+
+</section>
+
+{% endif %}
+
+{% endblock %}
+
+
+{% block script %}
 
 <script>
-  $(document).ready(function () {
-    var each_load = 5;
-    var start_from = 0;
-    var action = "inactive";
+$(document).ready(function () {
 
-    function load_post_data(each_load, start_from) {
-      $.ajax({
-        url: "similar_fetch/",
-        method: "GET",
-        data: {
-          each_load: each_load,
-          start_from: start_from,
-        },
-        caches: false,
-        success: function (response) {
-          $("#similar_paintings").append(response);
-          if (response == "") {
-            action = "active";
-          } else {
-            action = "inactive";
-          }
-          var msnry = new Masonry(".grid > .row", {
+  const grid = document.getElementById("similar_paintings");
+
+  // This page may not have similar artwork.
+  if (!grid) return;
+
+  const eachLoad = 5;
+
+  let startFrom = 0;
+  let loading = false;
+  let finished = false;
+  let masonry = null;
+
+  const fetchUrl = "{% url 'similar_fetch' pk=object.pk paint=object.slug %}";
+
+
+  // Wait until the images in a batch have loaded or failed.
+  function waitForImages(items) {
+
+    const images = items.flatMap(function (item) {
+      return Array.from(item.querySelectorAll("img"));
+    });
+
+    return Promise.all(
+      images.map(function (img) {
+
+        if (img.complete) {
+          return Promise.resolve();
+        }
+
+        return new Promise(function (resolve) {
+          img.addEventListener("load", resolve, { once: true });
+          img.addEventListener("error", resolve, { once: true });
+        });
+
+      })
+    );
+
+  }
+
+
+  // Load a batch of similar artwork.
+  function loadSimilarPaintings() {
+
+    if (loading || finished) return;
+
+    loading = true;
+
+    $.ajax({
+
+      url: fetchUrl,
+      method: "GET",
+
+      data: {
+        each_load: eachLoad,
+        start_from: startFrom
+      },
+
+      success: function (response) {
+
+        // Parse the returned HTML.
+        const holder = document.createElement("div");
+        holder.innerHTML = response;
+
+        // Only accept artwork cards.
+        const items = Array.from(holder.children).filter(function (element) {
+          return element.classList.contains("grid-item");
+        });
+
+        // No more artwork available.
+        if (items.length === 0) {
+          finished = true;
+          return;
+        }
+
+        // Append the new artwork cards.
+        const fragment = document.createDocumentFragment();
+
+        items.forEach(function (item) {
+          fragment.appendChild(item);
+        });
+
+        grid.appendChild(fragment);
+
+        // Initialize Masonry once, then refresh its items.
+        if (!masonry) {
+
+          masonry = new Masonry(grid, {
             itemSelector: ".grid-item",
             percentPosition: true,
+            transitionDuration: "0.2s"
           });
-          var $grid = document.querySelector(".grid > .row");
-          var $images = $grid.querySelectorAll(".card img");
-          $images.forEach(function (el) {
-            el.addEventListener("load", function () {
-              msnry.layout();
-            });
-          });
-        },
-      });
-    }
-    if (action == "inactive") {
-      (action = "active"), load_post_data(each_load, start_from);
-    }
-    $(window).scroll(function () {
-      if (
-        $(window).scrollTop() + $(window).height() >
-        $("#similar_paintings").height() &&
-        action == "inactive"
-      ) {
-        action = "active";
-        start_from = start_from + each_load;
-        setTimeout(function () {
-          load_post_data(each_load, start_from);
-        }, 1000);
+
+        } else {
+
+          masonry.reloadItems();
+
+        }
+
+        // Recalculate after the images have loaded.
+        waitForImages(items).then(function () {
+
+          masonry.layout();
+
+          // Check whether the viewport needs another batch.
+          loading = false;
+          checkScrollPosition();
+
+        });
+
+        startFrom += items.length;
+
+        if (items.length < eachLoad) {
+          finished = true;
+        }
+
+      },
+
+      error: function (xhr) {
+
+        console.error(
+          "Could not load similar artwork:",
+          xhr.status,
+          xhr.responseText
+        );
+
+      },
+
+      complete: function () {
+
+        // A successful response handles loading after image layout.
+        // A failed request must release the loading lock for retry.
+        if (this.status !== 200) {
+          loading = false;
+        }
+
       }
+
     });
+
+  }
+
+
+  // Load more when the visitor approaches the gallery bottom.
+  function checkScrollPosition() {
+
+    if (loading || finished || !masonry) return;
+
+    const gridBottom =
+      grid.getBoundingClientRect().bottom + window.scrollY;
+
+    const viewportBottom =
+      window.scrollY + window.innerHeight;
+
+    if (viewportBottom >= gridBottom - 500) {
+      loadSimilarPaintings();
+    }
+
+  }
+
+
+  // Initial batch.
+  loadSimilarPaintings();
+
+
+  // Subsequent batches.
+  $(window).on("scroll", checkScrollPosition);
+
+
+  // Recalculate the Masonry layout when the viewport changes.
+  $(window).on("resize", function () {
+
+    if (masonry) {
+      masonry.layout();
+    }
+
   });
+
+});
 </script>
 
 {% endblock %}

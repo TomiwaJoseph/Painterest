@@ -1,9 +1,4 @@
 $(document).ready(function () {
-  // window.addEventListener("load", function () {
-  //   // Initialize AOS
-  //   AOS.init();
-  // });
-
   const openIcon = document.getElementById("openOrClose");
   const navMenu = document.getElementById("the-nav-menu");
 
@@ -39,45 +34,69 @@ $(document).ready(function () {
     }
   });
 
-  // $("a.active").removeClass("active");
-  // $('a[href="' + location.pathname + '"]')
-  //   .closest("a")
-  //   .addClass("active");
-
   $("#the-nav-menu a.active").removeClass("active");
   $('#the-nav-menu a[href="' + location.pathname + '"]').addClass("active");
 
-  $("#followers").addClass("active");
-  $("#flwr_div").show();
-  $("#flwng_div").hide();
+  // $("#followers").addClass("active");
+  // $("#flwr_div").show();
+  // $("#flwng_div").hide();
 
-  $("#followers").click(function () {
-    $("#followers").addClass("active");
-    $("#followings").removeClass("active");
-    $("#flwr_div").show();
-    $("#flwng_div").hide();
-  });
-  $("#followings").click(function () {
-    $("#followings").addClass("active");
-    $("#followers").removeClass("active");
-    $("#flwr_div").hide();
-    $("#flwng_div").show();
+  // $("#followers").click(function () {
+  //   $("#followers").addClass("active");
+  //   $("#followings").removeClass("active");
+  //   $("#flwr_div").show();
+  //   $("#flwng_div").hide();
+  // });
+  // $("#followings").click(function () {
+  //   $("#followings").addClass("active");
+  //   $("#followers").removeClass("active");
+  //   $("#flwr_div").hide();
+  //   $("#flwng_div").show();
+  // });
+
+  $("#followers").addClass("active").attr("aria-selected", "true");
+
+  $("#followings").removeClass("active").attr("aria-selected", "false");
+
+  $("#flwr_div").prop("hidden", false);
+  $("#flwng_div").prop("hidden", true);
+
+  $("#followers").on("click", function () {
+    $(this).addClass("active").attr("aria-selected", "true");
+
+    $("#followings").removeClass("active").attr("aria-selected", "false");
+
+    $("#flwr_div").prop("hidden", false);
+    $("#flwng_div").prop("hidden", true);
   });
 
-  $("#profile").addClass("active");
+  $("#followings").on("click", function () {
+    $(this).addClass("active").attr("aria-selected", "true");
+
+    $("#followers").removeClass("active").attr("aria-selected", "false");
+
+    $("#flwr_div").prop("hidden", true);
+    $("#flwng_div").prop("hidden", false);
+  });
+
+  $("#profile").addClass("active").attr("aria-selected", "true");
+  $("#feed").removeClass("active").attr("aria-selected", "false");
+
   $("#profile-edit").show();
   $("#home-feed").hide();
 
   $("#profile").click(function () {
-    $("#profile").addClass("active");
-    $("#feed").removeClass("active");
+    $("#profile").addClass("active").attr("aria-selected", "true");
+    $("#feed").removeClass("active").attr("aria-selected", "false");
+
     $("#home-feed").hide();
     $("#profile-edit").show();
   });
 
   $("#feed").click(function () {
-    $("#feed").addClass("active");
-    $("#profile").removeClass("active");
+    $("#feed").addClass("active").attr("aria-selected", "true");
+    $("#profile").removeClass("active").attr("aria-selected", "false");
+
     $("#profile-edit").hide();
     $("#home-feed").show();
   });
