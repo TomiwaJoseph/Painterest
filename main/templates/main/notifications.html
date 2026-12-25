@@ -3,74 +3,203 @@
 
 {% block content %}
 
-<div class="d-flex justify-content-between" id="notif_justify">
-  <h2 data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000">
-    Notifications
-  </h2>
-  {% if notify %}
-  <button class="btn btn-danger my-2" id="mark_all">Mark all as read</button>
-  {% endif %}
+<div class="notifications-page">
+
+    <header class="notifications-header">
+
+        <div>
+            <span class="notifications-eyebrow">ACTIVITY</span>
+            <h1>Notifications</h1>
+            <p>See recent activity and interactions from the Painterest community.</p>
+        </div>
+
+        {% if notify %}
+        <button
+            type="button"
+            class="notifications-mark-all"
+            id="mark_all">
+            <i class="fa fa-check"></i>
+            <span>Mark all as read</span>
+        </button>
+        {% endif %}
+
+    </header>
+
+    <div
+        class="notifications-list"
+        id="notification-container">
+    </div>
+
+    <div
+        class="notifications-loading"
+        id="notification-loading"
+        hidden>
+        <span class="notifications-spinner"></span>
+        <span>Loading notifications...</span>
+    </div>
+
+    <div
+        class="notifications-end"
+        id="notification-end"
+        hidden>
+        <span>You're all caught up.</span>
+    </div>
+
 </div>
-<hr />
 
-<div id="notification-container"></div>
+{% endblock %}
 
-{% endblock %} {% block script %}
+{% block script %}
 
 <script>
-  $(document).ready(function () {
-    var each_load = 15;
-    var start_from = 0;
-    var action = "inactive";
+    $(document).ready(function () {
 
-    function load_post_data(each_load, start_from) {
-      $.ajax({
-        url: "notification_fetch/",
-        method: "GET",
-        data: {
-          each_load: each_load,
-          start_from: start_from,
-        },
-        caches: false,
-        success: function (response) {
-          if (response == "") {
-            action = "active";
-          } else {
-            action = "inactive";
+        const eachLoad = 15;
+        let startFrom = 0;
+        let loading = false;
+        let finished = false;
+
+        function loadNotifications() {
+
+            if (loading || finished) {
+                return;
+            }
+
+            loading = true;
+
+            $("#notification-loading").prop("hidden", false);
+
+            $.ajax({
+                url: "{% url 'notification_fetch' %}",
+                method: "GET",
+                data: {
+                    each_load: eachLoad,
+                    start_from: startFrom
+                },
+                cache: false,
+
+                success: function (response) {
+
+                    if ($.trim(response) === "") {
+                        finished = true;
+                        $("#notification-end").prop("hidden", false);
+                    } else {
+                        $("#notification-container").append(response);
+                        startFrom += eachLoad;
+                    }
+                },
+
+                error: function () {
+                    finished = true;
+                },
+
+                complete: function () {
+                    loading = false;
+                    $("#notification-loading").prop("hidden", true);
+                }
+            });
+        }
+
+
+        loadNotifications();
+
+
+        $(window).on("scroll", function () {
+
+            if (finished || loading) {
+                return;
+            }
+
+            const scrollPosition =
+                $(window).scrollTop() + $(window).height();
+
+            const pageHeight =
+                $(document).height();
+
+            if (scrollPosition >= pageHeight - 250) {
+                loadNotifications();
+            }
+        });
+
+
+        $("#mark_all").on("click", function () {
+
+            const button = $(this);
+
+            button.prop("disabled", true);
+
+            $.ajax({
+                url: "{% url 'mark_all_as_read' %}",
+                method: "POST",
+                data: {
+                    csrfmiddlewaretoken: "{{ csrf_token }}"
+                },
+
+                success: function () {
+                    window.location.reload();
+                },
+
+                error: function () {
+                    button.prop("disabled", false);
+                }
+            });
+
+        });
+
+
+        /*
+         * Delegated handler because notifications are loaded
+         * dynamically through AJAX.
+         */
+        $("#notification-container").on(
+          "click",
+          ".notification-item",
+          function (event) {
+
+              event.preventDefault();
+
+              const notification = $(this);
+              const notificationId =
+                  notification.data("notification-id");
+
+              const destination =
+                  notification.attr("href");
+
+              $.ajax({
+                  url: "{% url 'mark_single_as_read' %}",
+                  method: "POST",
+                  data: {
+                      notif_id: notificationId,
+                      csrfmiddlewaretoken: "{{ csrf_token }}"
+                  },
+
+                  success: function () {
+
+                      notification.removeClass(
+                          "notification-item-unread"
+                      );
+
+                      notification
+                          .find(".notification-unread-dot")
+                          .remove();
+
+                      window.location.href = destination;
+                  },
+
+                  error: function (xhr) {
+
+                      console.error(
+                          "Could not mark notification as read.",
+                          xhr.status,
+                          xhr.responseText
+                      );
+                  }
+              });
+
           }
-          $("#notification-container").append(response);
-        },
-      });
-    }
+        );
 
-    if (action == "inactive") {
-      (action = "active"), load_post_data(each_load, start_from);
-    }
-    $(window).scroll(function () {
-      if (
-        $(window).scrollTop() + $(window).height() >
-        $("#notification-container").height() &&
-        action == "inactive"
-      ) {
-        action = "active";
-        start_from = start_from + each_load;
-        setTimeout(function () {
-          load_post_data(each_load, start_from);
-        }, 1000);
-      }
     });
-
-    $("#mark_all").click(function () {
-      $.ajax({
-        url: "mark_all_as_read/",
-        method: "GET",
-        data: {},
-        success: function (response) {
-          document.location.reload();
-        },
-      });
-    });
-  });
 </script>
 
 {% endblock %}

@@ -5,25 +5,165 @@
 
 {% block content %}
 
-<div class="row" data-aos="flip-down" data-aos-delay="200" data-aos-duration="1000">
-    <div class="col-md-4 mx-auto my-auto text-center add_paint_col">
-        <h2>Add paint</h2>
-        <hr>
-    </div>
-</div>
+<section class="add-paint-page">
 
-<div class="row" data-aos="zoom-in" data-aos-delay="200" data-aos-duration="1000">
-    <div class="col-md-6 mx-auto my-auto">
-        <div class="content-section">
-            <form method="POST" enctype="multipart/form-data">
-                {% csrf_token %}
-                {{ form | crispy }}
-                <div class="form-group">
-                    <button class="btn btn-outline-info log" type="submit">Add</button>
-                </div>
-            </form>
-        </div>
+    <div class="add-paint-header">
+        <span class="section-eyebrow">SHARE YOUR ART</span>
+
+        <h1>Add a painting to Painterest.</h1>
+
+        <p>
+            Share a painting with the community and give people another
+            piece of artwork to discover and appreciate.
+        </p>
     </div>
-</div>
-        
+
+
+    <div class="add-paint-card">
+
+        <form method="POST" enctype="multipart/form-data" class="add-paint-form">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="add-paint-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+
+            <div class="add-paint-field add-paint-image-field">
+                <label for="{{ form.painting.id_for_label }}">
+                    Painting
+                </label>
+
+                <div class="add-paint-upload">
+                    <div class="add-paint-upload-icon" id="add-paint-upload-icon">
+                        <i class="fa fa-picture-o" aria-hidden="true"></i>
+                    </div>
+
+                    <img
+                        id="add-paint-preview"
+                        class="add-paint-preview"
+                        src=""
+                        alt="Selected painting preview"
+                    >
+
+                    <div class="add-paint-upload-copy">
+                        <strong id="add-paint-file-title">Choose your painting</strong>
+                        <span id="add-paint-file-name">
+                            Upload an image from your device
+                        </span>
+                    </div>
+
+                    {{ form.painting }}
+                </div>
+
+                {% if form.painting.errors %}
+                    <div class="add-paint-field-error">
+                        {{ form.painting.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+
+            <div class="add-paint-field">
+                <label for="{{ form.title.id_for_label }}">
+                    Title
+                </label>
+
+                {{ form.title }}
+
+                {% if form.title.errors %}
+                    <div class="add-paint-field-error">
+                        {{ form.title.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+
+            <div class="add-paint-field">
+                <label for="{{ form.artist_name.id_for_label }}">
+                    Artist
+                </label>
+
+                {{ form.artist_name }}
+
+                {% if form.artist_name.errors %}
+                    <div class="add-paint-field-error">
+                        {{ form.artist_name.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+
+            <div class="add-paint-field">
+                <label for="{{ form.tags.id_for_label }}">
+                    Tags
+                </label>
+
+                {{ form.tags }}
+
+                <small>
+                    Separate tags with commas to help people discover the painting.
+                </small>
+
+                {% if form.tags.errors %}
+                    <div class="add-paint-field-error">
+                        {{ form.tags.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+
+            <div class="add-paint-submit">
+                <button type="submit">
+                    Add painting
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block script %}
+
+<script>
+    const paintingInput = document.getElementById("id_painting");
+    const uploadArea = document.querySelector(".add-paint-upload");
+    const preview = document.getElementById("add-paint-preview");
+    const fileTitle = document.getElementById("add-paint-file-title");
+    const fileName = document.getElementById("add-paint-file-name");
+
+    paintingInput.addEventListener("change", function () {
+        const file = this.files[0];
+
+        if (!file) {
+            uploadArea.classList.remove("has-file");
+            preview.removeAttribute("src");
+
+            fileTitle.textContent = "Choose your painting";
+            fileName.textContent = "Upload an image from your device";
+
+            return;
+        }
+
+        uploadArea.classList.add("has-file");
+
+        fileTitle.textContent = "Painting selected";
+        fileName.textContent = file.name;
+
+        const reader = new FileReader();
+
+        reader.onload = function (event) {
+            preview.src = event.target.result;
+        };
+
+        reader.readAsDataURL(file);
+    });
+</script>
 {% endblock %}

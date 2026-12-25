@@ -4,30 +4,126 @@
 
 {% block content %}
 
-<div class="row" data-aos="flip-down" data-aos-delay="200" data-aos-duration="1000">
-    <div class="col-md-4 mx-auto my-auto text-center about_col">
-        <h2>About</h2>
-        <hr>
-    </div>
-</div>
+<section class="about-page">
 
-<div class="row" data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000">
-    <div class="col-md-7 mx-auto my-auto">
-        <div class="content-section pt-4 pb-4 bg-light profile_bcg">
-            <p class="intro">Hi there! I'm Tomiwa Joseph</p>
-            <p class="intro-body">I am a passionate web developer and also a painting enthusiast. 
-                I created this site with the aim to help artist from all over the world love and learn painting.
-                They can appreciate artworks and also study from the masters.
-                I paint digitally in my spare time.
-                <br>
-                I love paintings with 
-                visible brush strokes😍💓 as opposed to smooth hyperrealism shhh😏.</p>
-            <p class="intro">Find me on:</p>
-            <a class="category" href='https://github.com/TomiwaJoseph' target="_blank">GitHub</a>
-            <a class="category" href='https://linkedin.com/in/tomiwa-joseph-a2b024203' target="_blank">LinkedIn</a>
-            <a class="category" href='https://twitter.com/tomiwajoseph10' target="_blank">Twitter</a>
+    <div class="about-hero">
+        <span class="section-eyebrow">ABOUT PAINTEREST</span>
+
+        <h1>A place to discover,<br>appreciate, and share paintings.</h1>
+
+        <p>
+            Painterest is an art-focused platform built for discovering
+            paintings, following artists, and creating personal collections
+            of work that inspires you.
+        </p>
+    </div>
+
+
+    <div class="about-purpose">
+        <div class="about-purpose-heading">
+            <span class="section-eyebrow">OUR PURPOSE</span>
+            <h2>Built around the love of painting.</h2>
+        </div>
+
+        <div class="about-purpose-text">
+            <p>
+                Painterest was created to make it easier for people to explore
+                paintings from different artists and discover work they might
+                otherwise never encounter.
+            </p>
+
+            <p>
+                Whether you're an artist sharing your work or someone who
+                simply enjoys looking at paintings, Painterest gives you a
+                dedicated space to discover, appreciate, save, and revisit
+                artwork.
+            </p>
         </div>
     </div>
-</div>
+
+
+    <div class="about-features">
+
+        <article class="about-feature">
+            <span class="about-feature-number">01</span>
+            <h3>Discover</h3>
+            <p>
+                Explore paintings from different artists and find new work
+                that catches your attention.
+            </p>
+        </article>
+
+        <article class="about-feature">
+            <span class="about-feature-number">02</span>
+            <h3>Collect</h3>
+            <p>
+                Save paintings into collections so the artwork you love is
+                easy to find again.
+            </p>
+        </article>
+
+        <article class="about-feature">
+            <span class="about-feature-number">03</span>
+            <h3>Connect</h3>
+            <p>
+                Follow artists and keep up with the people and artwork that
+                make the Painterest community interesting.
+            </p>
+        </article>
+
+    </div>
+
+
+    <div class="about-creator">
+
+        <div class="about-creator-content">
+            <span class="section-eyebrow">THE CREATOR</span>
+
+            <h2>Hi, I'm Tomiwa Joseph.</h2>
+
+            <p>
+                I'm a software developer and painting enthusiast who created
+                Painterest out of a simple appreciation for the medium.
+            </p>
+
+            <p>
+                I particularly enjoy paintings where the brushwork remains
+                visible and expressive. Painterest is my way of building a
+                space where that kind of work can be discovered and
+                appreciated.
+            </p>
+
+            <div class="about-socials">
+                <a href="https://github.com/TomiwaJoseph" target="_blank" rel="noopener noreferrer">
+                    GitHub
+                </a>
+
+                <a href="https://linkedin.com/in/tomiwa-joseph" target="_blank" rel="noopener noreferrer">
+                    LinkedIn
+                </a>
+
+                <a href="https://twitter.com/tomiwajosephdev" target="_blank" rel="noopener noreferrer">
+                    Twitter
+                </a>
+                <a href="https://www.instagram.com/tomiwa.joseph/" target="_blank" rel="noopener noreferrer">
+                    Instagram
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="about-cta">
+        <span class="section-eyebrow">EXPLORE PAINTEREST</span>
+
+        <h2>There's always another painting to discover.</h2>
+
+        <a href="{% url 'index' %}" class="about-cta-button">
+            Discover artwork
+        </a>
+    </div>
+
+</section>
 
 {% endblock %}

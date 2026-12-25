@@ -71,7 +71,10 @@
             <a class="drop" href="{% url 'profile' %}">Profile</a>
             <a class="drop" href="{% url 'settings' %}">Settings</a>
             <a class="drop" href="{% url 'view_folders' %}">Saved Paints</a>
-            <a class="drop" href="{% url 'logout' %}">Log out</a>
+            <form method="POST" action="{% url 'logout' %}">
+              {% csrf_token %}
+              <button type="submit" class="drop logout-button">Log out</button>
+          </form>
           </div>
         </div>
         {% endif %}

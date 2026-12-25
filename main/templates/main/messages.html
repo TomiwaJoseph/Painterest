@@ -1,145 +1,283 @@
 {% extends 'main/base.html' %}
 {% block title %}Painterest | Messages{% endblock %}
 
+
 {% block content %}
 
-<div class="row flex-column-reverse flex-md-row">
-    <div class="col-md-8" data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000">
-        <div class="content-section bg-light">
-            <div id="all_filter_section">
-                <h3 class="mb-3">All Messages</h3>
-                {% for message in all_messages %}
-                <div class="each_message content-section mb-3">
-                    {% if message.sender.profile.image.name == '90a70ab564f045a48488cd440f3b56e4-dp.jpg' %}
-                    <a href="{% url 'show_message' message.id %}" class="message_">
-                        <div class="pna d-inline-block">{{ message.sender.username.0 }}</div>
-                        <span class="author text-secondary">
-                            {{ message.sender.username }}</span>
-                        <span class="text-info">{{ message.timestamp }}</span>
-                        <h4 class="mt-2 ml-5 text-danger">{{ message.subject }}</h4>
-                        <p class="my-2 ml-5">{{ message.message | truncatechars:70 }}</p>
-                    </a>
-                    {% else %}
-                    <a href="{% url 'show_message' message.id %}" class="message_">
-                        <span class="author text-secondary">
-                            <img src="{{ message.sender.profile.image.url }}" alt="{{ message.sender.username.0 }}"
-                                class="img-fluid">
-                            {{ message.sender.username }}
-                        </span>
-                        <span class="text-info">{{ message.timestamp }}</span>
-                        <h4 class="mt-2 ml-5 text-danger">{{ message.subject }}</h4>
-                        <p class="my-2 ml-5">{{ message.message | truncatechars:70 }}</p>
-                    </a>
-                    {% endif %}
-                </div>
-                {% endfor %}
-            </div>
-            <div id="unread_filter_section">
-                <h3 class="mb-3">Unread Messages</h3>
-                {% for message in all_messages %}
-                {% if not message.read %}
-                <div class="each_message content-section mb-3">
-                    {% if message.sender.profile.image.name == '90a70ab564f045a48488cd440f3b56e4-dp.jpg' %}
-                    <a href="{% url 'show_message' message.id %}" class="message_">
-                        <div class="pna d-inline-block">{{ message.sender.username.0 }}</div>
-                        <span class="author mr-2 text-secondary">
-                            {{ message.sender.username }}</span>
-                        <span class="text-info">{{ message.timestamp }}</span>
-                        <h4 class="mt-2 ml-5 text-danger">{{ message.subject }}</h3>
-                            <p class="my-2 ml-5">{{ message.message | truncatechars:70 }}</p>
-                    </a>
-                    {% else %}
-                    <a href="{% url 'show_message' message.id %}" class="message_">
-                        <span class="author mr-2 text-secondary">
-                            <img src="{{ message.sender.profile.image.url }}" alt="{{ message.sender.username.0 }}"
-                                class="img-fluid">
-                            {{ message.sender.username }}
-                        </span>
-                        <span class="text-info">{{ message.timestamp }}</span>
-                        <h4 class="mt-2 ml-5 text-danger">{{ message.subject }}</h4>
-                        <p class="my-2 ml-5">{{ message.message | truncatechars:70 }}</p>
-                    </a>
-                    {% endif %}
-                </div>
-                {% endif %}
-                {% endfor %}
-            </div>
-            <div id="read_filter_section">
-                <h3 class="mb-3">Read Messages</h3>
-                {% for message in all_messages %}
-                {% if message.read %}
-                <div class="each_message content-section mb-3">
-                    {% if message.sender.profile.image.name == '90a70ab564f045a48488cd440f3b56e4-dp.jpg' %}
-                    <a href="{% url 'show_message' message.id %}" class="message_">
-                        <div class="pna d-inline-block">{{ message.sender.username.0 }}</div>
-                        <span class="author mr-2 text-secondary">
-                            {{ message.sender.username }}</span>
-                        <span class="text-info">{{ message.timestamp }}</span>
-                        <h4 class="mt-2 ml-5 text-danger">{{ message.subject }}</h4>
-                        <p class="my-2 ml-5">{{ message.message | truncatechars:70 }}</p>
-                    </a>
-                    {% else %}
-                    <a href="{% url 'show_message' message.id %}" class="message_">
-                        <span class="author mr-2 text-secondary">
-                            <img src="{{ message.sender.profile.image.url }}" alt="{{ message.sender.username.0 }}"
-                                class="img-fluid">
-                            {{ message.sender.username }}
-                        </span>
-                        <span class="text-info">{{ message.timestamp }}</span>
-                        <h4 class="mt-2 ml-5 text-danger">{{ message.subject }}</h4>
-                        <p class="my-2 ml-5">{{ message.message | truncatechars:70 }}</p>
-                    </a>
-                    {% endif %}
-                </div>
-                {% endif %}
-                {% endfor %}
-            </div>
+<div class="messages-page">
+
+    <div class="messages-header">
+        <div>
+            <span class="messages-eyebrow">INBOX</span>
+            <h1>Messages</h1>
+            <p>Messages you've received from the Painterest community.</p>
         </div>
     </div>
-    <div class="col-md-4" data-aos="fade-down" data-aos-delay="200" data-aos-duration="1000">
-        <div class="content-section">
-            <h4>Messages Filter</h4>
-            <p class='text-muted'>You can filter your messages here.</p>
-            <div class="all_filter_but">
-                <button class="btn btn-info filter_buttons">All</button>
-                <button class="btn btn-info filter_buttons" id="unread_but">Unread</button>
-                <button class="btn btn-info filter_buttons">Read</button>
+
+    <div class="messages-layout">
+
+        <aside class="messages-sidebar">
+            <div class="messages-filter-card">
+                <span class="messages-filter-label">FILTER</span>
+
+                <div class="messages-filter-buttons" role="tablist">
+                    <button
+                        type="button"
+                        class="messages-filter-button active"
+                        data-filter="all"
+                        role="tab"
+                        aria-selected="true">
+                        <span>All</span>
+                        {% comment %} <span class="messages-filter-count">
+                            {{ all_messages|length }}
+                        </span> {% endcomment %}
+                    </button>
+
+                    <button
+                        type="button"
+                        class="messages-filter-button"
+                        data-filter="unread"
+                        role="tab"
+                        aria-selected="false">
+                        <span>Unread</span>
+                        {% comment %} <span class="messages-filter-count">
+                            {% widthratio all_messages|length 1 1 %}
+                        </span> {% endcomment %}
+                    </button>
+
+                    <button
+                        type="button"
+                        class="messages-filter-button"
+                        data-filter="read"
+                        role="tab"
+                        aria-selected="false">
+                        <span>Read</span>
+                    </button>
+                </div>
             </div>
-        </div>
+        </aside>
+
+        <main class="messages-list">
+
+            <section id="messages-all" class="messages-panel">
+
+                {% for message in all_messages %}
+                <a
+                    href="{% url 'show_message' message.id %}"
+                    class="message-card {% if not message.read %}message-card-unread{% endif %}"
+                    data-message-state="{% if message.read %}read{% else %}unread{% endif %}">
+
+                    <div class="message-avatar">
+                        {% if message.sender.profile.image.name == '90a70ab564f045a48488cd440f3b56e4-dp.jpg' %}
+                            {{ message.sender.username.0|upper }}
+                        {% else %}
+                            <img
+                                src="{{ message.sender.profile.image.url }}"
+                                alt="{{ message.sender.username }}">
+                        {% endif %}
+                    </div>
+
+                    <div class="message-card-content">
+                        <div class="message-card-top">
+                            <div class="message-sender">
+                                {{ message.sender.username }}
+                                {% if not message.read %}
+                                    <span class="message-unread-dot"></span>
+                                {% endif %}
+                            </div>
+
+                            <time class="message-time">
+                                {{ message.timestamp }}
+                            </time>
+                        </div>
+
+                        <h3>{{ message.subject }}</h3>
+
+                        <p>
+                            {{ message.message|truncatechars:100 }}
+                        </p>
+                    </div>
+
+                    <span class="message-arrow">
+                        <i class="fa fa-angle-right"></i>
+                    </span>
+
+                </a>
+                {% empty %}
+
+                <div class="messages-empty">
+                    <div class="messages-empty-icon">
+                        <i class="fa fa-envelope-o"></i>
+                    </div>
+                    <h3>No messages yet</h3>
+                    <p>
+                        Your inbox is empty. Messages from other Painterest
+                        users will appear here.
+                    </p>
+                </div>
+
+                {% endfor %}
+
+            </section>
+
+
+            <section id="messages-unread" class="messages-panel" hidden>
+
+                {% for message in all_messages %}
+                    {% if not message.read %}
+
+                    <a
+                        href="{% url 'show_message' message.id %}"
+                        class="message-card message-card-unread">
+
+                        <div class="message-avatar">
+                            {% if message.sender.profile.image.name == '90a70ab564f045a48488cd440f3b56e4-dp.jpg' %}
+                                {{ message.sender.username.0|upper }}
+                            {% else %}
+                                <img
+                                    src="{{ message.sender.profile.image.url }}"
+                                    alt="{{ message.sender.username }}">
+                            {% endif %}
+                        </div>
+
+                        <div class="message-card-content">
+                            <div class="message-card-top">
+                                <div class="message-sender">
+                                    {{ message.sender.username }}
+                                    <span class="message-unread-dot"></span>
+                                </div>
+
+                                <time class="message-time">
+                                    {{ message.timestamp }}
+                                </time>
+                            </div>
+
+                            <h3>{{ message.subject }}</h3>
+
+                            <p>{{ message.message|truncatechars:100 }}</p>
+                        </div>
+
+                        <span class="message-arrow">
+                            <i class="fa fa-angle-right"></i>
+                        </span>
+
+                    </a>
+
+                    {% endif %}
+                {% empty %}
+
+                <div class="messages-empty">
+                    <div class="messages-empty-icon">
+                        <i class="fa fa-check"></i>
+                    </div>
+                    <h3>You're all caught up</h3>
+                    <p>You don't have any unread messages.</p>
+                </div>
+
+                {% endfor %}
+
+            </section>
+
+
+            <section id="messages-read" class="messages-panel" hidden>
+
+                {% for message in all_messages %}
+                    {% if message.read %}
+
+                    <a
+                        href="{% url 'show_message' message.id %}"
+                        class="message-card">
+
+                        <div class="message-avatar">
+                            {% if message.sender.profile.image.name == '90a70ab564f045a48488cd440f3b56e4-dp.jpg' %}
+                                {{ message.sender.username.0|upper }}
+                            {% else %}
+                                <img
+                                    src="{{ message.sender.profile.image.url }}"
+                                    alt="{{ message.sender.username }}">
+                            {% endif %}
+                        </div>
+
+                        <div class="message-card-content">
+                            <div class="message-card-top">
+                                <div class="message-sender">
+                                    {{ message.sender.username }}
+                                </div>
+
+                                <time class="message-time">
+                                    {{ message.timestamp }}
+                                </time>
+                            </div>
+
+                            <h3>{{ message.subject }}</h3>
+
+                            <p>{{ message.message|truncatechars:100 }}</p>
+                        </div>
+
+                        <span class="message-arrow">
+                            <i class="fa fa-angle-right"></i>
+                        </span>
+
+                    </a>
+
+                    {% endif %}
+                {% empty %}
+
+                <div class="messages-empty">
+                    <div class="messages-empty-icon">
+                        <i class="fa fa-envelope-open-o"></i>
+                    </div>
+                    <h3>No read messages</h3>
+                    <p>Messages you've already opened will appear here.</p>
+                </div>
+
+                {% endfor %}
+
+            </section>
+
+        </main>
+
     </div>
+
 </div>
 
 {% endblock %}
 
+
 {% block script %}
 
 <script>
-    const filter = document.querySelector(".all_filter_but");
-    const all_filter_buttons = filter.querySelectorAll(".all_filter_but > button");
-    const totalButtons = all_filter_buttons.length;
+    $(document).ready(function () {
 
-    for (let i = 0; i < totalButtons; i++) {
-        const a = all_filter_buttons[i];
-        a.addEventListener("click", function () {
-            for (let j = 0; j < totalButtons; j++) {
-                all_filter_buttons[j].classList.remove("active");
+        $(".messages-filter-button").on("click", function () {
+
+            const filter = $(this).data("filter");
+
+            $(".messages-filter-button")
+                .removeClass("active")
+                .attr("aria-selected", "false");
+
+            $(this)
+                .addClass("active")
+                .attr("aria-selected", "true");
+
+            $(".messages-panel").prop("hidden", true);
+
+            if (filter === "all") {
+                $("#messages-all").prop("hidden", false);
             }
-            this.classList.add("active");
-            if (this.innerHTML == "Read") {
-                $("#read_filter_section").show();
-                $("#unread_filter_section").hide();
-                $("#all_filter_section").hide();
-            } else if (this.innerHTML == "Unread") {
-                $("#unread_filter_section").show();
-                $("#all_filter_section").hide();
-                $("#read_filter_section").hide();
-            } else {
-                $("#all_filter_section").show();
-                $("#unread_filter_section").hide();
-                $("#read_filter_section").hide();
+
+            if (filter === "unread") {
+                $("#messages-unread").prop("hidden", false);
+            }
+
+            if (filter === "read") {
+                $("#messages-read").prop("hidden", false);
             }
         });
-    }
+
+    });
 </script>
 
 {% endblock %}
+

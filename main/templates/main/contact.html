@@ -1,45 +1,134 @@
 {% extends 'main/base.html' %}
+
 {% block title %}Painterest | Contact Us{% endblock %}
+
 {% block content %}
 
-<div class="row" data-aos="flip-up" data-aos-delay="200" data-aos-duration="1000">
-  <div class="col-md-4 mx-auto my-auto text-center contact_col">
-    <h2>Contact us</h2>
-    <hr />
-  </div>
-</div>
+<section class="contact-page">
 
-<div class="row">
-  <div class="col-md-6 mx-auto" data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000">
-    <form action="{% url 'contact' %}" onsubmit="disableButton()" method="POST" class="mt-4 p-4 bg-light">
-      {% csrf_token %}
-      <div class="form-group mb-3">
-        <p>Subject *</p>
-        <input required type="text" class="form-control" name="subject" />
-      </div>
-      <div class="form-group mb-3">
-        <p>Email *</p>
-        <input required type="email" class="form-control" name="email" />
-      </div>
-      <div class="form-group">
-        <p>Message *</p>
-        <textarea required name="message" rows="8" class="form-control"></textarea>
-      </div>
-      <button id="contact-submit-button" type="submit" class="btn btn-outline-info log my-3">
-        Send message
-      </button>
-    </form>
-  </div>
-</div>
+    <div class="contact-header">
+        <span class="section-eyebrow">GET IN TOUCH</span>
+
+        <h1>Have a question or want to get in touch?</h1>
+
+        <p>
+            Whether you have a question, feedback, or simply want to say hello,
+            send us a message and we'll get back to you.
+        </p>
+    </div>
+
+
+    <div class="contact-card">
+
+        <form id="contact-form" class="contact-form">
+
+            {% csrf_token %}
+
+            <div class="contact-field">
+              <label for="contact-name">Name</label>
+              <input
+                  id="contact-name"
+                  type="text"
+                  name="name"
+                  placeholder="Your name"
+                  required
+              >
+          </div>
+
+            <div class="contact-field">
+                <label for="contact-email">Email</label>
+                <input
+                    id="contact-email"
+                    type="email"
+                    name="email"
+                    placeholder="you@example.com"
+                    required
+                >
+            </div>
+
+            <div class="contact-field">
+                <label for="contact-message">Message</label>
+                <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="8"
+                    placeholder="Write your message..."
+                    required
+                ></textarea>
+            </div>
+
+
+            <div class="contact-submit">
+                <button id="contact-submit-button" type="submit">
+                    Send message
+                </button>
+            </div>
+
+            <p
+                id="contact-status"
+                class="contact-status"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+        </form>
+
+    </div>
+
+</section>
 
 {% endblock %}
 
+
 {% block script %}
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
 <script>
-  function disableButton() {
-    var btn = document.getElementById("contact-submit-button");
-    btn.disabled = true;
-    btn.innerText = "Sending...";
-  }
+    emailjs.init({
+        publicKey: "m0O1uA29ZTY4OBI_t"
+    });
+
+    const contactForm = document.getElementById("contact-form");
+    const contactButton = document.getElementById("contact-submit-button");
+    const contactStatus = document.getElementById("contact-status");
+
+    contactForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        contactButton.disabled = true;
+        contactButton.textContent = "Sending...";
+        contactStatus.textContent = "";
+        contactStatus.className = "contact-status";
+
+        emailjs.sendForm(
+            "service_v2ofl2w",
+            "template_39t18av",
+            contactForm
+        )
+        .then(function () {
+            contactStatus.textContent =
+                "Your message has been sent successfully. Thank you for reaching out.";
+
+            contactStatus.classList.add("contact-status-success");
+
+            contactForm.reset();
+
+            contactButton.disabled = false;
+            contactButton.textContent = "Send message";
+        })
+        .catch(function (error) {
+            console.error("EmailJS error:", error);
+
+            contactStatus.textContent =
+                "Your message could not be sent. Please try again.";
+
+            contactStatus.classList.add("contact-status-error");
+
+            contactButton.disabled = false;
+            contactButton.textContent = "Send message";
+        });
+    });
 </script>
+
 {% endblock %}

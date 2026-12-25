@@ -1,21 +1,31 @@
 {% extends 'main/base.html' %}
+{% load static %}
+
 
 {% block title %}Page Not Found | Painterest{% endblock %}
 
 {% block content %}
-<div class="container">
-    <div class="text-center" style="padding: 100px 20px;">
-        <h1 style="font-size: 72px; font-weight: 700; margin-bottom: 15px;">404</h1>
+<div class="error-page">
+    <div class="error-page-content">
 
-        <h2 style="margin-bottom: 15px;">Page not found</h2>
+        <img
+            src="/media/404-image.png"
+            alt="Page not found"
+            class="error-page-image"
+        >
 
-        <p style="font-size: 18px; margin-bottom: 30px;">
-            The page or profile you're looking for doesn't exist or is no longer available.
+        {% comment %} <h1>404</h1> {% endcomment %}
+
+        <h2>Page not found</h2>
+
+        <p>
+            The resource you're looking for doesn't exist or is no longer available.
         </p>
 
         <a href="{% url 'index' %}" class="btn back-to-home-btn">
             Back to Home
         </a>
+
     </div>
 </div>
 {% endblock %}
