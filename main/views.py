@@ -196,13 +196,6 @@ def index(request):
             and category.pk == selected_tag.pk
         )
 
-    print()
-    print(
-        f"DEBUG: Selected Category: {selected_category}, "
-        f"Selected Tag: {selected_tag}, "
-    )
-    print()
-
     return render(request, 'main/index.html', {
         'categories': categories,
         'selected_category': selected_category,
@@ -260,6 +253,10 @@ def send_message(request):
     message = request.POST.get('message')
     subject = request.POST.get('subject')
 
+    if not message or not message.strip():
+        django_messages.error(request, "Please enter a message.")
+        return redirect('painter_profile', painter=receiver)
+
     painter = get_object_or_404(
         CustomUser,
         username=receiver
@@ -297,6 +294,13 @@ def add_comment(request):
         id=request.POST.get('painting_id')
     )
     get_comment = request.POST.get('comment')
+    if not get_comment or not get_comment.strip():
+        django_messages.info(request, "Please enter a comment.")
+        return redirect(
+            'view_paint',
+            pk=get_painting.id,
+            paint=get_painting.slug
+        )
     new_comment = Comment(painting=get_painting, body=get_comment,
                           commenter=request.user)
     new_comment.save()
@@ -347,6 +351,11 @@ def add_paint_try(request):
             paint.painting = redirect_to
             paint.tryer = request.user
             paint.save()
+        else:
+            django_messages.error(
+                request,
+                "The artwork attempt could not be uploaded. Please choose a valid image."
+            )
     return redirect('view_paint', pk=redirect_to.id,
                     paint=redirect_to.slug)
 
@@ -383,7 +392,7 @@ def download_painting(request, paint_pk):
         with open(file_path, 'rb') as fh:
             response = HttpResponse(
                 fh.read(),
-                content_type="application/vnd.ms-excel"
+                content_type="image/jpeg"
             )
             response['Content-Disposition'] = (
                 'inline; filename=' + os.path.basename(file_path)
@@ -464,9 +473,16 @@ def save_to_folder(request, paint_pk):
             name=folder_name,
             user=request.user
         )
-        folder.saved_painting.add(redirect_to)
 
-        django_messages.success(request, 'Paint saved successfully')
+        if folder.saved_painting.filter(id=redirect_to.id).exists():
+            django_messages.info(
+                request,
+                f'"{redirect_to.title}" is already saved in "{folder.name}".'
+            )
+        else:
+            folder.saved_painting.add(redirect_to)
+            django_messages.success(request, 'Paint saved successfully')
+
         return redirect('view_paint', pk=redirect_to.id,
                         paint=redirect_to.slug)
 

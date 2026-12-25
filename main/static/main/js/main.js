@@ -38,31 +38,29 @@ $(document).ready(function () {
     });
   }
 
-  $(document).click(function (e) {
-    if (!$(e.target).closest("#crazy").length) {
-      $("#crazy").prop("checked", false);
-    }
-  });
+  const helpTrigger = document.querySelector(".nav-help-trigger");
+  const helpMenu = document.getElementById("nav-help-menu");
+
+  if (helpTrigger && helpMenu) {
+    helpTrigger.addEventListener("click", function (e) {
+      e.stopPropagation();
+
+      const isOpen = this.getAttribute("aria-expanded") === "true";
+
+      this.setAttribute("aria-expanded", String(!isOpen));
+      helpMenu.classList.toggle("is-open", !isOpen);
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".nav-help")) {
+        helpTrigger.setAttribute("aria-expanded", "false");
+        helpMenu.classList.remove("is-open");
+      }
+    });
+  }
 
   $("#the-nav-menu a.active").removeClass("active");
   $('#the-nav-menu a[href="' + location.pathname + '"]').addClass("active");
-
-  // $("#followers").addClass("active");
-  // $("#flwr_div").show();
-  // $("#flwng_div").hide();
-
-  // $("#followers").click(function () {
-  //   $("#followers").addClass("active");
-  //   $("#followings").removeClass("active");
-  //   $("#flwr_div").show();
-  //   $("#flwng_div").hide();
-  // });
-  // $("#followings").click(function () {
-  //   $("#followings").addClass("active");
-  //   $("#followers").removeClass("active");
-  //   $("#flwr_div").hide();
-  //   $("#flwng_div").show();
-  // });
 
   $("#followers").addClass("active").attr("aria-selected", "true");
 

@@ -107,6 +107,10 @@
     font-size: 18px;
   }
 
+  nav .dropdown:hover .dropdown-content form button {
+    text-align: center;
+  }
+
   .nav-menu.active .mobile-links {
     display: flex;
     gap: 24px;
@@ -122,6 +126,40 @@
   nav .mobile-links a:hover {
     color: var(--color-accent);
   }
+
+  .nav-help {
+    position: relative;
+  }
+
+  .nav-help-trigger {
+    width: 100%;
+    height: auto;
+    padding: 8px 20px;
+    border-radius: 0;
+    font-size: 18px;
+  }
+
+  .nav-help-menu {
+    position: static;
+    display: none;
+    width: 100%;
+    min-width: 0;
+    margin-top: 4px;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    text-align: center;
+  }
+
+  .nav-help-menu.is-open {
+    display: block;
+  }
+
+  .nav-help-menu a {
+    display: block;
+    padding: 7px 20px;
+  }
+
   #web_url {
     font-size: 16px;
     text-align: center;

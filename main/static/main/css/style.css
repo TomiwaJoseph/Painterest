@@ -173,6 +173,41 @@ nav .nav-link .badge {
   padding: 0.3em 0.6em;
   background: var(--color-comp) !important;
 }
+.nav-help {
+  position: relative;
+}
+
+.nav-help-trigger {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  font-size: 19px;
+  border-radius: 50%;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.nav-help-trigger:hover {
+  color: var(--color-accent);
+  background: var(--color-background);
+}
+.nav-help i.fa {
+  font-size: 24px;
+}
+
+.nav-help-menu {
+  min-width: 145px;
+}
+
+.nav-help:hover .nav-help-menu {
+  display: block;
+}
 
 nav .dropdown-content {
   display: none;
@@ -1530,65 +1565,40 @@ a:hover {
   background-color: #f8d7da;
   border-color: #f5c6cb;
 }
-.add i,
-.quest i {
-  color: #000;
-}
-.add i:hover,
-.quest i:hover {
-  color: rgb(99, 99, 99);
-}
 .add {
   position: fixed;
-  bottom: 13%;
-  right: 7%;
-  font-size: 35px;
+  right: 28px;
+  bottom: 28px;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-accent);
+  border-radius: 50%;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
   cursor: pointer;
-  z-index: 99999;
-}
-.quest {
-  position: fixed;
-  bottom: 5%;
-  right: 7%;
-  font-size: 35px;
-  cursor: pointer;
-  z-index: 99999;
-}
-.sub-quest {
-  position: fixed;
-  bottom: 5%;
-  right: 10%;
-  cursor: pointer;
-  text-align: right;
-}
-.sub-quest li {
-  display: block;
-  margin-bottom: 10px;
+  z-index: 9999;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
-#crazy {
-  display: none;
+.add a {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-#crazy:checked + ul {
-  display: block;
-}
-.the_a {
-  display: inline-block;
-  background: teal;
-  padding: 2px 8px;
-  line-height: 1.5;
-  font-size: 12px;
-  border-radius: 4px;
-  text-transform: uppercase;
+.add i {
   color: #fff;
-  margin-right: 10px;
-  letter-spacing: 0.2em;
-  text-decoration: none;
+  font-size: 21px;
 }
-.the_a:hover {
-  background: rgb(22, 202, 202);
-  color: #fff;
+
+.add:hover {
+  background: var(--color-accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 11px 26px rgba(0, 0, 0, 0.17);
 }
 
 /* <------------ Messages ---------------> */
