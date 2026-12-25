@@ -1,6 +1,64 @@
-@media only screen and (max-width: 768px) {
+@media (max-width: 1024px) {
+  .artwork-try-prompt {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (min-width: 992px) {
+  .card-columns {
+    -webkit-column-count: 4;
+    -moz-column-count: 4;
+    column-count: 4;
+  }
+}
+
+@media (max-width: 991px) {
+  .grid-item {
+    width: 33.3333%;
+  }
+  .collections-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .collection-artwork-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .collection-detail-title-row h1 {
+    font-size: 34px;
+  }
+  .settings-page {
+    max-width: 850px;
+  }
+
+  .feed-category-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .connections-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .artwork-detail {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    margin-top: 40px;
+    padding: 0 20px;
+  }
+  .artwork-image-wrap {
+    padding: 15px;
+  }
+  .artwork-sidebar {
+    width: 100%;
+  }
+  .similar-artworks {
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 768px) {
   .the-navbar {
-    padding: 0 24px;
+    top: 0;
+    width: 100%;
+    padding: 0 18px;
   }
 
   nav .nav-menu {
@@ -12,15 +70,21 @@
     top: 100%;
     left: 0;
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     height: calc(100vh - var(--navbar-height));
     height: calc(100dvh - var(--navbar-height));
     display: flex;
+    box-sizing: border-box;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    overflow-x: clip;
+    overflow-y: auto;
     background: var(--color-surface);
     text-align: center;
     border-top: 1px solid var(--color-border);
+    padding: 32px 16px;
     z-index: 100;
   }
 
@@ -31,11 +95,10 @@
 
   nav .mobile-icons .fa {
     font-size: 23px;
-    color: var(--color-text);
+    color: var(--color-accent);
   }
 
   .desktop-links {
-    flex-direction: column;
     gap: 12px;
   }
 
@@ -52,89 +115,13 @@
 
   nav .mobile-links a {
     font-size: 23px;
-    color: var(--color-muted);
+    color: var(--color-accent);
     padding: 8px;
   }
 
   nav .mobile-links a:hover {
     color: var(--color-accent);
   }
-}
-
-@media (max-width: 768px) {
-  /* @media (max-width: 768px) { */
-  .the-navbar {
-    /* position: sticky; */
-    top: 0;
-    width: 100%;
-    padding: 0 24px;
-  }
-
-  nav .nav-menu {
-    display: none;
-  }
-
-  .nav-menu.active {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    width: auto;
-    max-width: 100%;
-    min-width: 0;
-    height: calc(100vh - var(--navbar-height));
-    height: calc(100dvh - var(--navbar-height));
-    padding: 32px 16px;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    overflow-x: clip;
-    overflow-y: auto;
-    background: var(--color-surface);
-    border-top: 1px solid var(--color-border);
-    text-align: center;
-    z-index: 100;
-  }
-
-  nav .mobile-icons {
-    display: block;
-  }
-
-  nav .mobile-icons .fa {
-    font-size: 23px;
-    color: var(--color-text);
-  }
-
-  .desktop-links {
-    width: 100%;
-    min-width: 0;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .desktop-links .nav-link {
-    padding: 8px 16px;
-    font-size: 18px;
-  }
-
-  .nav-menu.active .mobile-links {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 20px;
-    width: 100%;
-    margin-top: 28px;
-  }
-
-  nav .mobile-links a {
-    font-size: 23px;
-    color: var(--color-muted);
-    padding: 8px;
-  }
-  /* } */
   #web_url {
     font-size: 16px;
     text-align: center;
@@ -149,9 +136,6 @@
   #all_filter_section p {
     margin-left: 0px !important;
   }
-  /* #slct_fld {
-    margin-top: -70px !important;
-  } */
 
   .save-folder-options {
     display: flex;
@@ -194,14 +178,19 @@
   .home-feed-container {
     padding-top: 50px !important;
   }
-}
-
-@media (max-width: 991px) {
-  .grid-item {
-    width: 33.3333%;
+  .navbar-brand {
+    min-width: 0;
   }
-  .collections-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .navbar-brand span {
+    overflow: hidden;
+    max-width: 180px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .card-columns {
+    -webkit-column-count: 3;
+    -moz-column-count: 3;
+    column-count: 3;
   }
 }
 
@@ -235,7 +224,6 @@
 
   .collections-create-btn {
     width: 100%;
-    justify-content: center;
   }
 
   .collections-grid {
@@ -244,263 +232,14 @@
   }
   .collection-viewer-dialog {
     width: calc(100vw - 30px);
-    height: calc(100vh - 50px);
+    height: calc(100dvh - 50px);
   }
-}
-
-@media (max-width: 425px) {
-  #unread_filter_section h3,
-  #read_filter_section h3,
-  #all_filter_section h3 {
-    margin-top: 5px;
-  }
-  .setting_demar {
-    width: 100%;
-  }
-  .each_message .text-info {
-    display: none;
-  }
-  #single_msg .text-danger {
-    display: none;
-  }
-}
-
-@media (max-width: 559px) {
-  .del_fold_btn {
-    display: block;
-    width: 30% !important;
-  }
-}
-
-@media (max-width: 360px) {
-  .tries-container {
-    display: block;
-  }
-  .tries-col-text,
-  .tries-col-btn {
-    display: block;
-  }
-  .tries-col-btn button {
-    width: 100%;
-  }
-}
-
-@media (max-width: 480px) {
-  .settings {
-    display: block !important;
-  }
-  .settings .btn {
-    width: 100%;
-  }
-  /* #profile {
-    margin-bottom: 10px;
-  } */
-  #notif_justify h2 {
-    display: inline;
-    margin-bottom: 0;
-  }
-  #notif_justify button {
-    display: inline !important;
-    width: 50% !important;
-    padding-right: 0 !important;
-  }
-  #notif_justify {
-    justify-content: center;
-    display: flex;
-    align-items: center;
-  }
-  #mark_all {
-    display: block;
-    padding-right: 95% !important;
-  }
-  .each_message h3,
-  .each_message p {
-    margin-left: 0px !important;
-  }
-
-  #gallery .card-columns {
-    margin: 0 16px;
-  }
-  .del_fold_btn {
-    display: block;
-    padding-right: 95% !important;
-  }
-  .modal_utils a {
-    width: 40% !important;
-    display: block;
-  }
-  /* #painting_container {
-    margin-top: -25px;
-  } */
-  .collections-page {
-    padding: 0 15px;
-  }
-
-  .collections-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .collection-preview {
-    aspect-ratio: 1.25 / 1;
-  }
-  .collection-detail-page {
-    margin-top: 30px;
-    padding: 0 15px;
-  }
-
-  .collection-detail-title-row h1 {
-    font-size: 29px;
-  }
-
-  .collection-artwork-grid {
-    gap: 12px;
-  }
-
-  .collection-artwork-overlay {
-    display: none;
-  }
-
-  .collection-viewer .modal-body {
-    padding: 10px;
-  }
-  .collection-viewer-dialog {
-    width: calc(100vw - 20px);
-    height: calc(100vh - 30px);
-  }
-
-  .collection-viewer .modal-body {
-    padding: 10px;
-  }
-  .auth-page {
-    min-height: auto;
-    padding: 35px 15px 60px;
-  }
-
-  .auth-card {
-    padding: 28px 20px;
-  }
-
-  .auth-header h1 {
-    font-size: 26px;
-  }
-}
-
-@media (max-width: 320px) {
-  .logo {
-    display: none;
-  }
-  #slct_fld h4 {
-    font-size: 20px;
-  }
-  /* #log_cat .category {
-    font-size: 10px;
-  } */
-  #web_url {
-    font-size: 13px !important;
-    text-align: center;
-    margin-left: 0px !important;
-  }
-  #send_button {
-    margin-top: 5px;
-  }
-  #view_que button {
-    font-size: 12px;
-  }
-  .login-switch a {
-    margin-right: 0;
-    margin-left: 13px !important;
-  }
-}
-
-@media (max-width: 600px) {
-  .settings button {
-    display: block;
-    width: 100%;
-  }
-  .category-navigation {
-    margin-bottom: 18px;
-    gap: 8px;
-  }
-
-  .category-chip {
-    padding: 9px 15px;
-    font-size: 13px;
-  }
-}
-
-@media (max-width: 767px) {
   .follw_and_follwin_col {
     -webkit-box-flex: 0 !important;
     -ms-flex: 0 0 50% !important;
     flex: 0 0 50% !important;
     max-width: 50% !important;
   }
-}
-
-@media (max-width: 991px) {
-  .artwork-detail {
-    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.9fr);
-    gap: 28px;
-  }
-
-  .artwork-image-wrap {
-    padding: 12px;
-  }
-  .collection-artwork-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .collection-detail-title-row h1 {
-    font-size: 34px;
-  }
-}
-
-@media (max-width: 480px) {
-  .artwork-actions {
-    gap: 8px;
-  }
-
-  .artwork-action {
-    padding: 12px 8px;
-    font-size: 12px;
-  }
-
-  .artwork-tabs {
-    gap: 6px;
-  }
-
-  .artwork-tabs .utils {
-    padding: 9px 7px;
-    font-size: 11px;
-  }
-
-  .artwork-try-prompt {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .artwork-try-prompt button {
-    width: 100%;
-  }
-
-  .comment-header .date_created {
-    width: 100%;
-    margin-left: 41px;
-  }
-  .artwork-detail {
-    margin-top: 22px;
-  }
-
-  .artwork-image {
-    max-height: min(68dvh, 600px);
-  }
-
-  .artwork-community {
-    padding: 20px 0;
-  }
-}
-
-@media (max-width: 767px) {
   .similar-gallery .grid-item {
     width: 50%;
   }
@@ -509,6 +248,8 @@
     gap: 26px;
     margin-top: 30px;
     margin-bottom: 50px;
+    padding-left: 15px;
+    padding-right: 15px;
   }
 
   .artwork-image-wrap {
@@ -547,23 +288,6 @@
   .collection-artwork-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
-
-/* ==============================
-   Settings page responsive
-============================== */
-
-@media (max-width: 991px) {
-  .settings-page {
-    max-width: 850px;
-  }
-
-  .feed-category-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 767px) {
   .settings-page {
     margin-top: 30px;
     margin-bottom: 60px;
@@ -619,51 +343,6 @@
   .feed-tuner-footer .settings-save-button {
     width: 100%;
   }
-}
-
-@media (max-width: 420px) {
-  .settings-page {
-    padding: 0 12px;
-  }
-
-  .settings-header h1 {
-    font-size: 32px;
-  }
-
-  .settings-header p,
-  .settings-panel-heading p {
-    font-size: 14px;
-  }
-
-  .settings-form-card,
-  .feed-tuner-form {
-    padding: 16px;
-  }
-
-  .feed-category-grid {
-    gap: 17px 10px;
-  }
-
-  .feed-category-name {
-    font-size: 13px;
-  }
-
-  .settings-form-actions .settings-save-button {
-    width: 100%;
-  }
-}
-
-/* ==============================
-   Followers and Following responsive
-============================== */
-
-@media (max-width: 991px) {
-  .connections-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 767px) {
   .connections-page {
     margin-top: 30px;
     margin-bottom: 60px;
@@ -696,56 +375,6 @@
   .connection-card {
     padding: 12px;
   }
-}
-
-@media (max-width: 420px) {
-  .connections-page {
-    padding: 0 12px;
-  }
-
-  .connections-header h1 {
-    font-size: 29px;
-  }
-
-  .connections-header p {
-    font-size: 14px;
-  }
-
-  .connections-tab {
-    gap: 6px;
-    padding: 10px 5px;
-    font-size: 12px;
-  }
-
-  .connection-avatar {
-    flex-basis: 46px;
-    width: 46px;
-    height: 46px;
-  }
-  .collection-artwork-grid {
-    gap: 10px;
-  }
-
-  .collection-detail-title-row h1 {
-    font-size: 26px;
-  }
-
-  /* .collection-viewer-actions {
-    flex-direction: column;
-  }
-
-  .collection-viewer-actions .btn,
-  .collection-viewer-actions form {
-    width: 100%;
-  }
-
-  .collection-viewer-actions form .btn {
-    width: 100%;
-  } */
-}
-
-/* 404 Page - Tablet */
-@media (max-width: 767px) {
   .error-page {
     min-height: calc(100vh - 240px);
     padding: 45px 20px;
@@ -766,42 +395,6 @@
     line-height: 1.55;
     margin-bottom: 24px;
   }
-}
-
-/* 404 Page - Small phones */
-@media (max-width: 420px) {
-  .error-page {
-    min-height: calc(100vh - 180px);
-    padding: 0 16px;
-  }
-
-  .error-page-image {
-    width: min(100%, 300px);
-    margin-bottom: 20px;
-  }
-
-  .error-page h2 {
-    font-size: 25px;
-    margin-bottom: 12px;
-  }
-
-  .error-page p {
-    font-size: 15px;
-    line-height: 1.5;
-    margin-bottom: 22px;
-  }
-
-  .error-page .back-to-home-btn {
-    padding: 9px 20px;
-    font-size: 13px;
-  }
-}
-
-/* =========================================
-   MY PROFILE - RESPONSIVE
-========================================= */
-
-@media (max-width: 767px) {
   .my-profile-page {
     margin: 35px auto 60px;
     padding: 0 18px;
@@ -864,47 +457,6 @@
   .my-profile-section {
     padding: 22px;
   }
-}
-
-@media (max-width: 420px) {
-  .my-profile-page {
-    padding: 0 14px;
-  }
-
-  .my-profile-main {
-    align-items: flex-start;
-    flex-direction: column;
-    padding: 24px 20px;
-  }
-
-  .my-profile-avatar {
-    width: 82px;
-    height: 82px;
-    flex-basis: 82px;
-  }
-
-  .my-profile-initial {
-    font-size: 34px;
-  }
-
-  .my-profile-heading h1 {
-    font-size: 27px;
-  }
-
-  .my-profile-stat {
-    padding: 15px 5px;
-  }
-
-  .my-profile-stat strong {
-    font-size: 19px;
-  }
-}
-
-/* =========================================
-   PUBLIC PAINTER PROFILE - RESPONSIVE
-========================================= */
-
-@media (max-width: 767px) {
   .public-profile-page {
     margin: 35px auto 60px;
     padding: 0 18px;
@@ -961,6 +513,510 @@
   .public-profile-message-panel {
     padding: 24px 22px 26px;
   }
+  .single-message-page {
+    margin-top: 30px;
+  }
+
+  .single-message-meta {
+    padding: 20px;
+  }
+
+  .single-message-body {
+    padding: 28px 24px 32px;
+  }
+
+  .single-message-body h1 {
+    font-size: 23px;
+  }
+  .notifications-page {
+    margin-top: 30px;
+  }
+
+  .notifications-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .notifications-mark-all {
+    align-self: flex-start;
+    width: auto;
+    max-width: 100%;
+    padding: 9px 13px;
+    white-space: nowrap;
+  }
+  .about-page {
+    padding: 45px 20px 65px;
+  }
+
+  .about-hero h1 {
+    font-size: clamp(34px, 9vw, 46px);
+    letter-spacing: -1px;
+  }
+
+  .about-hero p {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .about-purpose {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-top: 75px;
+    padding: 40px 0;
+  }
+
+  .about-features {
+    grid-template-columns: 1fr;
+    margin-top: 55px;
+  }
+
+  .about-feature {
+    padding: 25px;
+  }
+  .about-feature-number {
+    margin-bottom: 30px;
+  }
+
+  .about-creator {
+    margin-top: 55px;
+    padding: 35px 25px;
+  }
+
+  .about-cta {
+    margin-top: 70px;
+  }
+
+  .about-cta h2 {
+    font-size: 28px;
+  }
+  .add-paint-page {
+    padding: 45px 20px 65px;
+  }
+
+  .add-paint-header {
+    margin-bottom: 35px;
+  }
+
+  .add-paint-header h1 {
+    font-size: clamp(32px, 9vw, 42px);
+  }
+
+  .add-paint-header p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .add-paint-card {
+    padding: 25px 20px;
+  }
+
+  .add-paint-upload {
+    min-height: 105px;
+    padding: 18px;
+  }
+  .add-paint-preview {
+    flex-basis: 50px;
+    width: 50px;
+    height: 50px;
+  }
+
+  .add-paint-upload-icon {
+    flex-basis: 42px;
+    width: 42px;
+    height: 42px;
+  }
+  .contact-page {
+    padding: 45px 20px 65px;
+  }
+
+  .contact-header {
+    margin-bottom: 35px;
+  }
+
+  .contact-header h1 {
+    font-size: clamp(32px, 9vw, 42px);
+  }
+
+  .contact-header p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .contact-card {
+    padding: 25px 20px;
+  }
+
+  .contact-field textarea {
+    min-height: 150px;
+  }
+}
+
+@media (max-width: 600px) {
+  .settings button {
+    display: block;
+    width: 100%;
+  }
+  .category-navigation {
+    margin-bottom: 18px;
+    gap: 8px;
+  }
+
+  .category-chip {
+    padding: 9px 15px;
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 576px) {
+  .card-columns {
+    -webkit-column-count: 2;
+    -moz-column-count: 2;
+    column-count: 2;
+  }
+}
+
+@media (max-width: 575px) {
+  .paint-try-upload {
+    min-height: 95px;
+    padding: 15px;
+  }
+
+  .paint-try-upload-copy span {
+    max-width: 190px;
+  }
+  .artwork-detail {
+    gap: 25px;
+    margin-top: 25px;
+    padding: 0 15px;
+  }
+
+  .artwork-image-wrap {
+    padding: 10px;
+  }
+
+  .artwork-actions {
+    gap: 8px;
+  }
+
+  .artwork-action {
+    padding: 11px 8px;
+    font-size: 12px;
+  }
+
+  .artwork-tabs {
+    gap: 6px;
+  }
+
+  .artwork-tabs .utils {
+    min-width: 0;
+    padding: 9px 7px;
+    font-size: 11px;
+  }
+  .artwork-tries-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .artwork-try-prompt {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .artwork-try-prompt button,
+  .artwork-try-prompt a {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-menu.active .desktop-links {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .settings {
+    display: block !important;
+  }
+  .settings .btn {
+    width: 100%;
+  }
+  #notif_justify h2 {
+    display: inline;
+    margin-bottom: 0;
+  }
+  #notif_justify button {
+    display: inline !important;
+    width: 50% !important;
+    padding-right: 0 !important;
+  }
+  #notif_justify {
+    justify-content: center;
+    display: flex;
+    align-items: center;
+  }
+  #mark_all {
+    width: auto !important;
+    padding: 9px 13px !important;
+  }
+  .each_message h3,
+  .each_message p {
+    margin-left: 0px !important;
+  }
+
+  #gallery .card-columns {
+    margin: 0 16px;
+  }
+  .modal_utils a {
+    width: 40% !important;
+    display: block;
+  }
+  /* #painting_container {
+    margin-top: -25px;
+  } */
+  .collections-page {
+    padding: 0 15px;
+  }
+
+  .collections-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .collection-preview {
+    aspect-ratio: 1.25 / 1;
+  }
+  .collection-detail-page {
+    margin-top: 30px;
+    padding: 0 15px;
+  }
+
+  .collection-detail-title-row h1 {
+    font-size: 29px;
+  }
+
+  .collection-artwork-grid {
+    gap: 12px;
+  }
+
+  .collection-artwork-overlay {
+    display: none;
+  }
+
+  .collection-viewer .modal-body {
+    padding: 10px;
+  }
+  .collection-viewer-dialog {
+    width: calc(100vw - 20px);
+    height: calc(100dvh - 30px);
+  }
+  .collection-viewer .modal-body {
+    padding: 10px;
+  }
+  .auth-page {
+    min-height: auto;
+    padding: 35px 15px 60px;
+  }
+
+  .auth-card {
+    padding: 28px 20px;
+  }
+
+  .auth-header h1 {
+    font-size: 26px;
+  }
+  .grid-item {
+    padding: 5px;
+  }
+
+  .category-navigation {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .category-chip {
+    padding: 9px 15px;
+    font-size: 13px;
+  }
+  .artwork-actions {
+    gap: 8px;
+  }
+
+  .artwork-action {
+    min-width: 0;
+    padding: 12px 8px;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .artwork-tabs {
+    gap: 6px;
+  }
+
+  .artwork-tabs .utils {
+    min-width: 0;
+    padding: 9px 7px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .comment-header .date_created {
+    width: 100%;
+    margin-left: 41px;
+  }
+  .artwork-detail {
+    margin-top: 22px;
+  }
+
+  .artwork-image {
+    max-height: min(68dvh, 600px);
+  }
+
+  .artwork-community {
+    padding: 20px 0;
+  }
+  .messages-header h1 {
+    font-size: 28px;
+  }
+
+  .messages-header p {
+    font-size: 13px;
+  }
+
+  .messages-filter-buttons {
+    gap: 4px;
+  }
+
+  .messages-filter-button {
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+
+  .message-card {
+    gap: 12px;
+    padding: 15px;
+  }
+
+  .message-avatar {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+    font-size: 15px;
+  }
+
+  .message-card-top {
+    display: block;
+  }
+  .message-time {
+    display: block;
+    margin: 3px 0 0;
+  }
+
+  .message-card h3 {
+    font-size: 14px;
+  }
+
+  .message-card p {
+    font-size: 12px;
+  }
+
+  .message-arrow {
+    display: none;
+  }
+
+  .messages-empty {
+    padding: 50px 20px;
+  }
+  .single-message-page {
+    padding: 0 15px;
+  }
+
+  .single-message-meta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .single-message-delete {
+    align-self: flex-start;
+  }
+
+  .single-message-body {
+    padding: 24px 20px 28px;
+  }
+
+  .single-message-body h1 {
+    margin-bottom: 18px;
+    font-size: 21px;
+  }
+
+  .single-message-content {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .single-message-modal .modal-footer {
+    flex-direction: column-reverse;
+  }
+
+  .single-message-modal form,
+  .single-message-cancel,
+  .single-message-confirm {
+    width: 100%;
+  }
+  .notifications-mark-all {
+    align-self: flex-start;
+    width: 100%;
+    justify-content: center;
+  }
+  .notifications-page {
+    padding: 0 15px;
+  }
+
+  .notifications-header h1 {
+    font-size: 28px;
+  }
+
+  .notifications-header p {
+    font-size: 13px;
+  }
+
+  .notification-item {
+    gap: 11px;
+    padding: 14px;
+  }
+
+  .notification-avatar {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+    font-size: 14px;
+  }
+
+  .notification-message {
+    font-size: 12px;
+  }
+
+  .notification-time {
+    font-size: 10px;
+  }
+
+  .notification-status .fa {
+    display: none;
+  }
+}
+
+@media (max-width: 425px) {
+  #unread_filter_section h3,
+  #read_filter_section h3,
+  #all_filter_section h3 {
+    margin-top: 5px;
+  }
+  .setting_demar {
+    width: 100%;
+  }
+  .each_message .text-info {
+    display: none;
+  }
+  #single_msg .text-danger {
+    display: none;
+  }
 }
 
 @media (max-width: 420px) {
@@ -1007,11 +1063,6 @@
   .public-profile-message-btn {
     width: 100%;
   }
-}
-
-/* Stage 6 — Messages */
-
-@media (max-width: 767px) {
   .messages-page {
     margin-top: 30px;
   }
@@ -1032,181 +1083,172 @@
   .messages-filter-button {
     justify-content: center;
   }
-}
 
-@media (max-width: 480px) {
-  .messages-header h1 {
-    font-size: 28px;
+  .settings-page {
+    padding: 0 12px;
   }
 
-  .messages-header p {
+  .settings-header h1 {
+    font-size: 32px;
+  }
+
+  .settings-header p,
+  .settings-panel-heading p {
+    font-size: 14px;
+  }
+
+  .settings-form-card,
+  .feed-tuner-form {
+    padding: 16px;
+  }
+
+  .feed-category-grid {
+    gap: 17px 10px;
+  }
+
+  .feed-category-name {
     font-size: 13px;
   }
 
-  .messages-filter-buttons {
-    gap: 4px;
+  .settings-form-actions .settings-save-button {
+    width: 100%;
   }
 
-  .messages-filter-button {
-    padding: 10px 8px;
+  .connections-page {
+    padding: 0 12px;
+  }
+
+  .connections-header h1 {
+    font-size: 29px;
+  }
+
+  .connections-header p {
+    font-size: 14px;
+  }
+
+  .connections-tab {
+    gap: 6px;
+    padding: 10px 5px;
     font-size: 12px;
   }
 
-  .message-card {
-    gap: 12px;
-    padding: 15px;
+  .connection-avatar {
+    flex-basis: 46px;
+    width: 46px;
+    height: 46px;
+  }
+  .collection-artwork-grid {
+    gap: 10px;
   }
 
-  .message-avatar {
-    flex-basis: 38px;
-    width: 38px;
-    height: 38px;
+  .collection-detail-title-row h1 {
+    font-size: 26px;
+  }
+
+  /* .collection-viewer-actions {
+    flex-direction: column;
+  }
+
+  .collection-viewer-actions .btn,
+  .collection-viewer-actions form {
+    width: 100%;
+  }
+
+  .collection-viewer-actions form .btn {
+    width: 100%;
+  } */
+
+  .error-page {
+    min-height: calc(100vh - 180px);
+    padding: 0 16px;
+  }
+
+  .error-page-image {
+    width: min(100%, 300px);
+    margin-bottom: 20px;
+  }
+
+  .error-page h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+  }
+
+  .error-page p {
     font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 22px;
   }
 
-  .message-card-top {
-    display: block;
+  .error-page .back-to-home-btn {
+    padding: 9px 20px;
+    font-size: 13px;
   }
 
-  .message-time {
-    display: block;
-    margin: 3px 0 0;
+  .my-profile-page {
+    padding: 0 14px;
   }
 
-  .message-card h3 {
-    font-size: 14px;
-  }
-
-  .message-card p {
-    font-size: 12px;
-  }
-
-  .message-arrow {
-    display: none;
-  }
-
-  .messages-empty {
-    padding: 50px 20px;
-  }
-}
-
-@media (max-width: 767px) {
-  .single-message-page {
-    margin-top: 30px;
-  }
-
-  .single-message-meta {
-    padding: 20px;
-  }
-
-  .single-message-body {
-    padding: 28px 24px 32px;
-  }
-
-  .single-message-body h1 {
-    font-size: 23px;
-  }
-}
-
-@media (max-width: 480px) {
-  .single-message-page {
-    padding: 0 15px;
-  }
-
-  .single-message-meta {
+  .my-profile-main {
     align-items: flex-start;
     flex-direction: column;
-    gap: 16px;
+    padding: 24px 20px;
   }
 
-  .single-message-delete {
-    align-self: flex-start;
+  .my-profile-avatar {
+    width: 82px;
+    height: 82px;
+    flex-basis: 82px;
   }
 
-  .single-message-body {
-    padding: 24px 20px 28px;
+  .my-profile-initial {
+    font-size: 34px;
   }
 
-  .single-message-body h1 {
-    margin-bottom: 18px;
-    font-size: 21px;
+  .my-profile-heading h1 {
+    font-size: 27px;
   }
 
-  .single-message-content {
-    font-size: 13px;
-    line-height: 1.75;
+  .my-profile-stat {
+    min-width: 0;
+    padding: 15px 5px;
   }
 
-  .single-message-modal .modal-footer {
-    flex-direction: column-reverse;
+  .my-profile-stat strong {
+    font-size: 19px;
+    overflow-wrap: anywhere;
   }
+}
 
-  .single-message-modal form,
-  .single-message-cancel,
-  .single-message-confirm {
+@media (max-width: 360px) {
+  .tries-container {
+    display: block;
+  }
+  .tries-col-text,
+  .tries-col-btn {
+    display: block;
+  }
+  .tries-col-btn button {
     width: 100%;
   }
 }
 
-@media (max-width: 767px) {
-  .notifications-page {
-    margin-top: 30px;
+@media (max-width: 320px) {
+  #slct_fld h4 {
+    font-size: 20px;
   }
-
-  .notifications-header {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 18px;
+  #web_url {
+    font-size: 13px !important;
+    text-align: center;
+    margin-left: 0px !important;
   }
-
-  .notifications-mark-all {
-    align-self: flex-start;
-    width: auto;
-    max-width: 100%;
-    padding: 9px 13px;
-    white-space: nowrap;
+  #send_button {
+    margin-top: 5px;
   }
-}
-
-@media (max-width: 480px) {
-  .notifications-mark-all {
-    align-self: flex-start;
-    width: 100%;
-    justify-content: center;
-  }
-  .notifications-page {
-    padding: 0 15px;
-  }
-
-  .notifications-header h1 {
-    font-size: 28px;
-  }
-
-  .notifications-header p {
-    font-size: 13px;
-  }
-
-  .notification-item {
-    gap: 11px;
-    padding: 14px;
-  }
-
-  .notification-avatar {
-    flex-basis: 38px;
-    width: 38px;
-    height: 38px;
-    font-size: 14px;
-  }
-
-  .notification-message {
+  #view_que button {
     font-size: 12px;
   }
-
-  .notification-time {
-    font-size: 10px;
-  }
-
-  .notification-status .fa {
-    display: none;
+  .login-switch a {
+    margin-right: 0;
+    margin-left: 13px !important;
   }
 }

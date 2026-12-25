@@ -8,29 +8,18 @@ from django.contrib import messages as django_messages
 import random
 from django.db.models import Count
 from taggit.models import Tag
-# from django.core.exceptions import PermissionDenied
 from django.contrib.auth.decorators import login_required
 import os
 from django.http import HttpResponse, Http404, HttpResponseBadRequest
 from actions.utils import create_action
 from actions.models import Action
-# from django.core.mail import send_mail
-# from django.conf import settings
 from django.views.decorators.http import require_POST
 from django.http import Http404
-
-
-# GLOBAL VARIABLES
-# no_category_selected = []
-# auth_all_painting = []
-# all_similar_paintings = []
-# all_actions = []
 
 
 # = = = = = = = = = = = = = =
 # Ajax requests starts here
 # = = = = = = = = = = = = = =
-
 
 @login_required
 def notification_fetch(request):
@@ -270,23 +259,6 @@ def send_message(request):
     receiver = request.POST.get('painter_name')
     message = request.POST.get('message')
     subject = request.POST.get('subject')
-    # try:
-    #     painter = get_object_or_404(
-    #         CustomUser,
-    #         username=receiver
-    #     )
-
-    #     Message.objects.create(
-    #         sender=request.user,
-    #         recepient=painter,
-    #         message=message,
-    #         subject=subject
-    #     )
-    #     django_messages.success(request, "Message sent successfully.")
-    #     return redirect('painter_profile', painter=receiver)
-    # except:
-    #     django_messages.error(request, "Message not sent successfully.")
-    #     return redirect('profile')
 
     painter = get_object_or_404(
         CustomUser,
@@ -336,18 +308,6 @@ def add_comment(request):
 
     return redirect('view_paint', pk=get_painting.id,
                     paint=get_painting.slug)
-
-
-# class PaintingDetailView(DetailView):
-#     model = Paintings
-#     template_name = 'main/view_paint.html'
-
-#     def get_context_data(self, **kwargs):
-#         context = super().get_context_data(**kwargs)
-#         similar_paintings = get_similar_paintings(self.object)
-#         context['has_similar_paintings'] = similar_paintings.exists()
-#         context['form'] = AddPaintingTry()
-#         return context
 
 
 class PaintingDetailView(DetailView):
@@ -473,16 +433,6 @@ def delete_folder(request, folder_pk):
     folder.delete()
     return redirect('view_folders')
 
-
-# @login_required
-# @require_POST
-# def delete_folder_paint(request, folder_id, paint_pk):
-#     painting = Paintings.objects.get(id=paint_pk)
-#     folder = Folder.objects.get(id=folder_id, user=request.user)
-#     if folder.user == request.user:
-#         folder.saved_painting.remove(painting)
-
-#     return redirect('folder_content', folder_id)
 
 @login_required
 @require_POST

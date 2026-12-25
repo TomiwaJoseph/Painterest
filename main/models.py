@@ -4,7 +4,6 @@ from django.urls import reverse
 from taggit.managers import TaggableManager
 from io import BytesIO
 from django.core.files.uploadedfile import InMemoryUploadedFile
-import sys
 from PIL import Image
 from django.db import models
 

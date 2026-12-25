@@ -123,46 +123,65 @@
     </div>
 
     <!-- Comments -->
-    <div id="comments" class="artwork-community">
+    {% with total_comments=object.paint_comments.all.count %}
+      <div id="comments" class="artwork-community">
 
-      <h3>Comments</h3>
+        <details class="comments-dropdown" {% if total_comments == 0 %}open{% endif %}>
 
-      {% for comment in object.paint_comments.all %}
+          <summary>
+            <span>
+              Comments
+              {% if total_comments %}
+                <span class="comments-count">{{ total_comments }}</span>
+              {% endif %}
+            </span>
 
-        <article class="each_message">
+            <i class="fa fa-chevron-down" aria-hidden="true"></i>
+          </summary>
 
-          <div class="comment-header">
+          {% if total_comments %}
+            <div class="comments-list">
 
-            {% if comment.commenter.profile.image.name == 'dp.jpg' %}
-              <span class="pna">
-                {{ comment.commenter.username.0 }}
-              </span>
-            {% else %}
-              <img
-                src="{{ comment.commenter.profile.image.url }}"
-                alt="{{ comment.commenter.username }}"
-              />
-            {% endif %}
+              {% for comment in object.paint_comments.all %}
 
-            <strong>{{ comment.commenter.username }}</strong>
+                <article class="each_message">
 
-            <time class="date_created">
-              {{ comment.created }}
-            </time>
+                  <div class="comment-header">
 
-          </div>
+                    {% if comment.commenter.profile.image.name == 'dp.jpg' %}
+                      <span class="pna">
+                        {{ comment.commenter.username.0 }}
+                      </span>
+                    {% else %}
+                      <img
+                        src="{{ comment.commenter.profile.image.url }}"
+                        alt="{{ comment.commenter.username }}"
+                      />
+                    {% endif %}
 
-          <p>{{ comment.body }}</p>
+                    <strong>{{ comment.commenter.username }}</strong>
 
-        </article>
+                    <time class="date_created">
+                      {{ comment.created }}
+                    </time>
 
-      {% empty %}
+                  </div>
 
-        <p class="empty-community">No comments yet.</p>
+                  <p>{{ comment.body }}</p>
 
-      {% endfor %}
+                </article>
 
-    </div>
+              {% endfor %}
+
+            </div>
+          {% else %}
+            <p class="empty-community">No comments yet.</p>
+          {% endif %}
+
+        </details>
+
+      </div>
+    {% endwith %}
 
     <!-- Add comment -->
     <div id="add_comment" class="artwork-community">

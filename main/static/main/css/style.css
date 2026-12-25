@@ -10,6 +10,8 @@
   --color-accent: #d94b4b;
   --color-accent-hover: #bd3838;
   --color-border: #e9e6e1;
+  --color-comp: #0caaaa;
+  --color-comp-hover: #078d8d;
 
   /* Layout */
   --container-width: 1440px;
@@ -75,116 +77,6 @@ button:active {
 .modal {
   z-index: 99999;
 }
-
-/* <------- Navbar ---------> */
-/* .logo {
-  height: 30px;
-}
-nav .mobile-links,
-nav .mobile-icons {
-  display: none;
-}
-nav {
-  background: #f8f9fa;
-  height: 10vh;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.5rem 80px;
-  z-index: 99999;
-}
-.navbar-brand {
-  font-size: 25px;
-  color: #dc3545 !important;
-}
-.nav-menu {
-  display: flex;
-  align-items: center;
-}
-.navbar-brand span {
-  margin-left: 5px;
-}
-.desktop-links {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.nav-link {
-  color: #000000a2;
-}
-.nav-link:hover {
-  color: teal !important;
-}
-.nav-link.active {
-  color: #dc3545;
-}
-nav .dropdown .profile_badge {
-  width: 30px;
-  height: 30px;
-  text-align: center;
-  line-height: 180%;
-  border-radius: 50%;
-  font-size: 16px;
-  background: rgb(36, 36, 36);
-  color: #fff;
-  display: inline-block;
-}
-.badge-account-img {
-  height: 30px;
-  width: 30px;
-  margin-bottom: 10px;
-}
-.nav-link i.fa {
-  font-size: 20px;
-}
-nav .nav-link .badge {
-  font-size: 0.7em;
-  padding: 0.3em 0.6em;
-  background: teal !important;
-}
-nav .dropdown {
-  position: relative;
-  display: inline-block;
-}
-nav .dropdown-content {
-  display: none;
-  position: absolute;
-  background: #f1f1f1;
-  min-width: 140px;
-  -webkit-box-shadow: 0 8px 16px 0px rgba(0, 0, 0, 0.2);
-  box-shadow: 0 8px 16px 0px rgba(0, 0, 0, 0.2);
-  z-index: 1;
-  right: 0;
-}
-nav .dropdown-content a {
-  color: #000;
-  padding: 5px 10px;
-  display: block;
-}
-nav .dropdown .drop:hover {
-  color: #fff;
-  background: lightgray;
-}
-nav .dropdown:hover .dropdown-content {
-  display: block;
-} */
-
-/* <------- Navbar ---------> */
-
-/* .the-navbar {
-  position: sticky;
-  top: 0;
-  width: 100%;
-  height: var(--navbar-height);
-  min-height: var(--navbar-height);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 5%;
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
-  z-index: 99999;
-} */
 
 .the-navbar {
   position: fixed;
@@ -279,7 +171,7 @@ nav .dropdown .profile_badge {
 nav .nav-link .badge {
   font-size: 0.7em;
   padding: 0.3em 0.6em;
-  background: var(--color-accent) !important;
+  background: var(--color-comp) !important;
 }
 
 nav .dropdown-content {
@@ -314,42 +206,6 @@ nav .dropdown:hover .dropdown-content {
 }
 
 /* <--------- Home -----------> */
-
-@media (min-width: 576px) {
-  .card-columns {
-    -webkit-column-count: 2;
-    -moz-column-count: 2;
-    column-count: 2;
-  }
-}
-
-@media (min-width: 768px) {
-  .card-columns {
-    -webkit-column-count: 3;
-    -moz-column-count: 3;
-    column-count: 3;
-  }
-}
-
-@media (min-width: 992px) {
-  .card-columns {
-    -webkit-column-count: 4;
-    -moz-column-count: 4;
-    column-count: 4;
-  }
-}
-
-/* .paint-img img {
-  -moz-border-radius: 3px 3px 0 0;
-  -webkit-border-radius: 3px 3px 0 0;
-  padding: 4px 4px;
-  border-radius: 2%;
-}
-.paint-img img:hover {
-  cursor: zoom-in;
-} */
-
-/* Homepage introduction */
 
 .home-intro {
   padding: 28px 8px 38px;
@@ -419,17 +275,6 @@ nav .dropdown:hover .dropdown-content {
   white-space: nowrap;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
-
-/* .category-chip:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-} */
-
-/* .category-chip.active {
-  border-color: var(--color-text);
-  background: var(--color-text);
-  color: #fff;
-} */
 
 .category-chip:hover {
   border-color: var(--color-accent);
@@ -526,24 +371,6 @@ nav .dropdown:hover .dropdown-content {
 .paint-card:hover .paint-card-image img {
   transform: scale(1.025);
 }
-/* 
-.paint-card-info {
-  padding: 14px 16px 16px;
-}
-
-.paint-card-info h3 {
-  margin: 0;
-  color: var(--color-text);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.paint-card-info p {
-  margin: 5px 0 0;
-  color: var(--color-muted);
-  font-size: 14px;
-} */
 
 /* <--------- Register and Login Forms ----------> */
 .content-section {
@@ -576,13 +403,6 @@ nav .dropdown:hover .dropdown-content {
 form .alert-block {
   display: none;
 }
-/* #log_cat .text-muted a,
-#reg_cat .text-muted a {
-  margin-left: 10px;
-} */
-/* #reg_cat .content-section {
-  margin-bottom: 150px;
-} */
 .demo-button {
   display: block;
   background: teal;
@@ -1775,6 +1595,59 @@ a:hover {
 .message_ {
   display: block;
 }
+.comments-dropdown {
+  width: 100%;
+}
+
+.comments-dropdown summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+  color: #292929;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.comments-dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.comments-dropdown summary::marker {
+  display: none;
+}
+
+.comments-dropdown summary i {
+  color: #999;
+  font-size: 12px;
+  transition: transform 0.2s ease;
+}
+
+.comments-dropdown[open] summary i {
+  transform: rotate(180deg);
+}
+
+.comments-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  margin-left: 6px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: #f1eeea;
+  color: #777;
+  font-size: 11px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.comments-list {
+  margin-top: 18px;
+}
 .each_message:hover {
   background: #f0f0f0;
 }
@@ -1975,6 +1848,8 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 7px;
+  min-width: 0;
+  overflow-wrap: anywhere;
   color: #333;
   font-size: 13px;
   font-weight: 600;
@@ -2116,6 +1991,7 @@ a:hover {
   align-items: center;
   gap: 14px;
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .single-message-avatar {
@@ -2396,9 +2272,6 @@ input[type="checkbox"][id^="category"] {
 }
 
 .collections-create-btn {
-  /* display: inline-flex; */
-  /* align-items: center; */
-  /* gap: 8px; */
   padding: 11px 18px;
   border: 1px solid #0caaaa;
   border-radius: 6px;
@@ -2409,9 +2282,6 @@ input[type="checkbox"][id^="category"] {
   transition: 0.2s ease;
   cursor: pointer;
 }
-/* 
-.collections-create-btn {
-} */
 
 .collections-create-btn span {
   font-size: 20px;
@@ -2855,14 +2725,6 @@ input.vis:checked + label {
   min-width: 100px;
 }
 
-.collection-viewer-actions form {
-  margin: 0;
-}
-
-.collection-viewer-actions .btn {
-  min-width: 100px;
-}
-
 /* =========================================
    ABOUT PAGE
 ========================================= */
@@ -3051,59 +2913,6 @@ input.vis:checked + label {
 }
 
 /* =========================================
-   ABOUT PAGE — RESPONSIVE
-========================================= */
-
-@media (max-width: 767px) {
-  .about-page {
-    padding: 45px 20px 65px;
-  }
-
-  .about-hero h1 {
-    font-size: clamp(34px, 9vw, 46px);
-    letter-spacing: -1px;
-  }
-
-  .about-hero p {
-    font-size: 15px;
-    line-height: 1.7;
-  }
-
-  .about-purpose {
-    grid-template-columns: 1fr;
-    gap: 25px;
-    margin-top: 75px;
-    padding: 40px 0;
-  }
-
-  .about-features {
-    grid-template-columns: 1fr;
-    margin-top: 55px;
-  }
-
-  .about-feature {
-    padding: 25px;
-  }
-
-  .about-feature-number {
-    margin-bottom: 30px;
-  }
-
-  .about-creator {
-    margin-top: 55px;
-    padding: 35px 25px;
-  }
-
-  .about-cta {
-    margin-top: 70px;
-  }
-
-  .about-cta h2 {
-    font-size: 28px;
-  }
-}
-
-/* =========================================
    ADD PAINT
 ========================================= */
 
@@ -3230,6 +3039,7 @@ input.vis:checked + label {
 }
 
 .add-paint-upload-copy {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -3242,8 +3052,10 @@ input.vis:checked + label {
 }
 
 .add-paint-upload-copy span {
+  min-width: 0;
   color: #999;
   font-size: 12px;
+  overflow-wrap: anywhere;
 }
 
 .add-paint-upload.has-file {
@@ -3325,50 +3137,6 @@ input.vis:checked + label {
   padding-left: 18px;
 }
 
-/* =========================================
-   ADD PAINT — RESPONSIVE
-========================================= */
-
-@media (max-width: 767px) {
-  .add-paint-page {
-    padding: 45px 20px 65px;
-  }
-
-  .add-paint-header {
-    margin-bottom: 35px;
-  }
-
-  .add-paint-header h1 {
-    font-size: clamp(32px, 9vw, 42px);
-  }
-
-  .add-paint-header p {
-    font-size: 14px;
-    line-height: 1.7;
-  }
-
-  .add-paint-card {
-    padding: 25px 20px;
-  }
-
-  .add-paint-upload {
-    min-height: 105px;
-    padding: 18px;
-  }
-
-  .add-paint-preview {
-    flex-basis: 50px;
-    width: 50px;
-    height: 50px;
-  }
-
-  .add-paint-upload-icon {
-    flex-basis: 42px;
-    width: 42px;
-    height: 42px;
-  }
-}
-
 /* <-------- Notifications ----------> */
 .notif:hover .content-section {
   background: rgb(230, 230, 230);
@@ -3382,6 +3150,7 @@ input.vis:checked + label {
 .notif_read {
   background: #ebebeb;
 }
+
 /* =========================================
    STAGE 6 — NOTIFICATIONS
 ========================================= */
@@ -3530,7 +3299,7 @@ input.vis:checked + label {
   display: flex;
   align-items: center;
   gap: 12px;
-  flex-shrink: 0;
+  flex: 0 0 auto;
   color: #aaa;
 }
 
@@ -3906,19 +3675,6 @@ input.vis:checked + label {
   margin-top: 15px !important;
 }
 
-/* Mobile */
-
-@media (max-width: 575px) {
-  .paint-try-upload {
-    min-height: 95px;
-    padding: 15px;
-  }
-
-  .paint-try-upload-copy span {
-    max-width: 190px;
-  }
-}
-
 .each_message {
   padding: 14px 0;
   border-bottom: 1px solid #eee;
@@ -3970,6 +3726,7 @@ input.vis:checked + label {
 }
 
 .artwork-community form button,
+.artwork-try-prompt a,
 .artwork-try-prompt button {
   margin-top: 12px;
   padding: 10px 18px;
@@ -4600,31 +4357,4 @@ input.vis:checked + label {
 
 .contact-status-error {
   color: #b4232f;
-}
-
-@media (max-width: 767px) {
-  .contact-page {
-    padding: 45px 20px 65px;
-  }
-
-  .contact-header {
-    margin-bottom: 35px;
-  }
-
-  .contact-header h1 {
-    font-size: clamp(32px, 9vw, 42px);
-  }
-
-  .contact-header p {
-    font-size: 14px;
-    line-height: 1.7;
-  }
-
-  .contact-card {
-    padding: 25px 20px;
-  }
-
-  .contact-field textarea {
-    min-height: 150px;
-  }
 }

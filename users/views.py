@@ -5,12 +5,9 @@ from .forms import (LoginForm, RegisterForm, UserUpdateForm,
 from django.contrib.auth import logout, login
 from .models import CustomUser, UserFollowing, Category, Profile
 from django.contrib import messages
-from main.models import Message, Paintings
+from main.models import Paintings
 from django.http import Http404
-# import random
-# from taggit.models import Tag
 from django.contrib.auth.decorators import login_required
-# from actions.models import Action
 from actions.utils import create_action
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
@@ -141,11 +138,6 @@ def painter_profile_view(request, painter):
     return render(request, 'users/painter_profile.html', context)
 
 
-# def logout_view(request):
-#     logout(request)
-#     return redirect('index')
-
-
 @login_required
 @require_POST
 def logout_view(request):
@@ -168,14 +160,6 @@ def settings_view(request):
         user_update_form = UserUpdateForm(instance=request.user)
         profile_update_form = ProfileUpdateForm(instance=request.user.profile)
 
-    # all_categories = [i.slug for i in Category.objects.all()]
-    # picture_for_each_category = []
-    # for i in range(len(all_categories)):
-    #     tagg = get_object_or_404(Tag, slug=all_categories[i])
-    #     object_list = Paintings.objects.filter(tags__in=[tagg])
-    #     urls = random.choice(object_list).painting.url
-    #     picture_for_each_category.append(urls)
-
     categories = list(Category.objects.all())
     picture_for_each_category = []
 
@@ -194,8 +178,6 @@ def settings_view(request):
         )
 
         picture_for_each_category.append(image_url)
-
-    # user_categories = Profile.objects.get(user=request.user).feed_tuner.all()
 
     context = {
         'user_categories': request.user.profile.feed_tuner.all(),
