@@ -195,10 +195,10 @@
 
     </div>
 
-    <!-- Add artwork attempt -->
-    <div id="add_try" class="artwork-community">
+    {% if user.is_authenticated %}
 
-      {% if user.is_authenticated %}
+      <!-- Add artwork attempt -->
+      <div id="add_try" class="artwork-community">
 
         <h3>Share your attempt</h3>
 
@@ -259,20 +259,9 @@
 
         </form>
 
-      {% else %}
+      </div>
 
-        <div class="paint-try-login-prompt">
-          <strong>Want to share your attempt?</strong>
-          <p>Log in to upload a photo of your version of this artwork.</p>
-
-          <a href="{% url 'login' %}?next={{ request.path }}">
-            Log in to add a photo
-          </a>
-        </div>
-
-      {% endif %}
-
-    </div>
+    {% endif %}
 
     <!-- Invite users to submit attempts -->
     <div class="artwork-try-prompt">
@@ -282,9 +271,18 @@
         <p>Share a photo of your attempt with the community.</p>
       </div>
 
-      <button type="button" class="smaller-utils add_pho">
-        Add photo
-      </button>
+      {% if user.is_authenticated %}
+        <button type="button" class="add_pho">
+            Add photo
+        </button>
+      {% else %}
+        <a
+            href="{% url 'login' %}?next={{ request.path }}"
+            class="artwork-try-login-btn add_pho"
+        >
+            Log In
+        </a>
+      {% endif %}
 
     </div>
 
