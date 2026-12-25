@@ -14,8 +14,7 @@ SECRET_KEY = config('SECRET_KEY', default='django-insecure-!@#%$^&*()_+')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = config('DEBUG', cast=bool, default=True)
 
-ALLOWED_HOSTS = ["127.0.0.1", 'tjpainterest.wasmer.app',
-                 'localhost', "apainterest.wasmer.app"]
+ALLOWED_HOSTS = ["127.0.0.1", 'tjpainterest.wasmer.app', 'localhost']
 
 
 AUTH_USER_MODEL = 'users.CustomUser'

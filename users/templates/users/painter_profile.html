@@ -1,74 +1,170 @@
 {% extends 'main/base.html' %}
 {% block title %}Painterest | {{ painter.username }}'s Profile{% endblock %}
+
 {% block content %}
 
-<div class="row">
-  <div class="col-md-7 col-lg-5 mx-auto my-auto text-center paint_profil_col" data-aos="fade-up" data-aos-delay="200"
-    data-aos-duration="1000">
-    <div class="content-section bg-light pt-4 pb-4 profile_bcg">
-      {% if painter.profile.image.name == '90a70ab564f045a48488cd440f3b56e4-dp.jpg' %}
-      <div class="change_badge mx-auto">{{ painter.username.0 }}</div>
-      {% else %}
-      <img class="rounded-circle account-img" src="{{ painter.profile.image.url }}" />
-      {% endif %}
+<div class="public-profile-page">
 
+  <div class="public-profile-header">
+    <div>
+      <span class="public-profile-eyebrow">PAINTER PROFILE</span>
       <h1>{{ painter.username }}</h1>
+      <p>Discover this artist's work and connect with them.</p>
+    </div>
+  </div>
 
-      <a href="{% url 'following_and_follower' painter%}" class="category follow mt-2">Followers
-        <span class="badge bg-dark text-light">{{ painter.followers.all.count }}</span>
+  <div class="public-profile-card">
+
+    <div class="public-profile-main">
+
+      <div class="public-profile-avatar">
+        {% if painter.profile.image.name == '90a70ab564f045a48488cd440f3b56e4-dp.jpg' %}
+          <div class="public-profile-initial">
+            {{ painter.username.0|upper }}
+          </div>
+        {% else %}
+          <img
+            src="{{ painter.profile.image.url }}"
+            alt="{{ painter.username }}"
+          >
+        {% endif %}
+      </div>
+
+      <div class="public-profile-identity">
+        <h2>{{ painter.username }}</h2>
+
+        {% if user.is_authenticated and painter in user.followers.all %}
+          <span class="public-profile-follow-status">
+            Follows you
+          </span>
+        {% endif %}
+      </div>
+
+    </div>
+
+    <div class="public-profile-stats">
+
+      <a
+        href="{% url 'following_and_follower' painter %}"
+        class="public-profile-stat"
+      >
+        <strong>{{ painter.followers.all.count }}</strong>
+        <span>Followers</span>
       </a>
-      <a href="{% url 'following_and_follower' painter%}" class="category follow mt-2">Following
-        <span class="badge bg-dark text-light">{{ painter.following.all.count }}</span>
+
+      <a
+        href="{% url 'following_and_follower' painter %}"
+        class="public-profile-stat"
+      >
+        <strong>{{ painter.following.all.count }}</strong>
+        <span>Following</span>
       </a>
 
-      {% if painter in user.followers.all %}
-      <span class="follows_you mt-4">Follows you</span>
-      {% endif %}
-      <hr />
+    </div>
 
-      {% if painter.profile.about != '' %}
-      <h4 class="text-danger">About</h4>
-      <hr />
-      <h5 id="prof_about">{{ painter.profile.about }}</h5>
-      <hr />
-      {% endif %}
+    {% if painter.profile.about %}
+      <div class="public-profile-section">
+        <span class="public-profile-label">ABOUT</span>
+        <p>{{ painter.profile.about }}</p>
+      </div>
+    {% endif %}
 
-      {% if painter.profile.website_url %}
-      <a href="{{ painter.profile.website_url }}" target="blank" id="web_url"
-        class="text-danger">{{ painter.profile.website_url }}</a>
-      {% endif %}
+    {% if painter.profile.website_url %}
+      <div class="public-profile-section">
+        <span class="public-profile-label">WEBSITE</span>
 
-      {% if user != painter %}
+        <a
+          href="{{ painter.profile.website_url }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="public-profile-website"
+        >
+          {{ painter.profile.website_url }}
+          <i class="fa fa-external-link"></i>
+        </a>
+      </div>
+    {% endif %}
+
+    {% if user.is_authenticated and user != painter %}
+      <div class="public-profile-actions">
+
         {% if user not in painter.followers.all %}
           <form method="POST" action="{% url 'follow' painter %}">
             {% csrf_token %}
-            <button type="submit" class="category">Follow</button>
+            <button type="submit" class="public-profile-primary-btn">
+              Follow
+            </button>
           </form>
         {% else %}
-        <form method="POST" action="{% url 'unfollow' painter %}">
-          {% csrf_token %}
-          <button type="submit" class="category">Unfollow</button>
-        </form>
+          <form method="POST" action="{% url 'unfollow' painter %}">
+            {% csrf_token %}
+            <button type="submit" class="public-profile-secondary-btn">
+              Unfollow
+            </button>
+          </form>
         {% endif %}
-        <button id="send_button" class="category btn">Message</button>
-      {% endif %}
 
-      <div id="message_div" class="mt-4">
-        <hr />
+        <button
+          id="send_button"
+          type="button"
+          class="public-profile-message-btn"
+        >
+          Message
+        </button>
+
+      </div>
+
+      <div id="message_div" class="public-profile-message-panel">
+
+        <div class="public-profile-message-header">
+          <span class="public-profile-label">SEND MESSAGE</span>
+          <p>Send a private message to {{ painter.username }}.</p>
+        </div>
+
         <form method="POST" action="{% url 'send_message' %}">
           {% csrf_token %}
-          <input type="hidden" name="painter_name" value="{{ painter }}" />
-          <input required type="text" class="form-control mb-2" name="subject" placeholder="Enter subject here..." />
-          <textarea class="form-control" name="message" cols="10" rows="8"
-            placeholder="Enter message here...short and sweet😉😂🤣"></textarea>
-          <button class="btn btn-outline-info mt-3" type="submit">
+
+          <input
+            type="hidden"
+            name="painter_name"
+            value="{{ painter }}"
+          >
+
+          <div class="public-profile-form-group">
+            <label for="message-subject">Subject</label>
+            <input
+              id="message-subject"
+              required
+              type="text"
+              name="subject"
+              placeholder="Enter a subject"
+            >
+          </div>
+
+          <div class="public-profile-form-group">
+            <label for="message-body">Message</label>
+            <textarea
+              id="message-body"
+              name="message"
+              rows="6"
+              placeholder="Write your message..."
+            ></textarea>
+          </div>
+
+          <button
+            class="public-profile-send-btn"
+            type="submit"
+          >
             Send message
             <i class="fa fa-arrow-right"></i>
           </button>
         </form>
+
       </div>
-    </div>
+    {% endif %}
+
   </div>
+
 </div>
 
 {% endblock %}

@@ -1,6 +1,5 @@
-import os
-from django.conf import settings
 from uuid import uuid4
+from django.conf import settings
 from django.urls import reverse
 from taggit.managers import TaggableManager
 from io import BytesIO
@@ -32,23 +31,31 @@ class Paintings(models.Model):
 
     def save(self, *args, **kwargs):
         img = Image.open(self.painting)
-        output = BytesIO()
 
-        current_file_ext = self.painting.name.split('.')[-1]
-        ext = ''
-        if current_file_ext == 'jpg' or current_file_ext == 'jfif':
-            ext = 'JPEG'
+        if img.mode in ('RGBA', 'LA', 'P'):
+            background = Image.new('RGB', img.size, 'white')
+            if img.mode == 'P':
+                img = img.convert('RGBA')
+            background.paste(img, mask=img.getchannel('A'))
+            img = background
         else:
-            ext = current_file_ext
+            img = img.convert('RGB')
 
-        img.save(output, format='{}'.format(ext).upper(), quality=100)
+        output = BytesIO()
+        img.save(output, format='JPEG', quality=95, optimize=True)
         output.seek(0)
 
         the_hex = uuid4().hex
         self.slug = the_hex
-        self.painting = InMemoryUploadedFile(output, "ImageField",
-                                             f'{the_hex}.jpg', 'image/jpeg',
-                                             sys.getsizeof(output), None)
+
+        self.painting = InMemoryUploadedFile(
+            output,
+            'ImageField',
+            f'{the_hex}.jpg',
+            'image/jpeg',
+            output.getbuffer().nbytes,
+            None
+        )
 
         super().save(*args, **kwargs)
 
@@ -83,40 +90,60 @@ class Comment(models.Model):
 
 
 class PaintTries(models.Model):
-    painting = models.ForeignKey(Paintings,
-                                 on_delete=models.CASCADE, related_name='painted')
-    tryer = models.ForeignKey(settings.AUTH_USER_MODEL,
-                              on_delete=models.CASCADE)
+    painting = models.ForeignKey(
+        Paintings,
+        on_delete=models.CASCADE,
+        related_name='painted'
+    )
+    tryer = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE
+    )
     tries = models.ImageField(upload_to='painting-tries')
     created = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return '{} tried {}'.format(self.tryer, self.painting)
 
+    def save(self, *args, **kwargs):
+        img = Image.open(self.tries)
+
+        if img.mode in ('RGBA', 'LA', 'P'):
+            background = Image.new('RGB', img.size, 'white')
+
+            if img.mode == 'P':
+                img = img.convert('RGBA')
+
+            background.paste(img, mask=img.getchannel('A'))
+            img = background
+        else:
+            img = img.convert('RGB')
+
+        output = BytesIO()
+        img.save(output, format='JPEG', quality=95, optimize=True)
+        output.seek(0)
+
+        the_hex = uuid4().hex
+
+        self.tries = InMemoryUploadedFile(
+            output,
+            'ImageField',
+            f'{the_hex}.jpg',
+            'image/jpeg',
+            output.getbuffer().nbytes,
+            None
+        )
+
+        super().save(*args, **kwargs)
+
     class Meta:
         verbose_name_plural = 'Paint Tries'
         verbose_name = 'Paint Try'
         ordering = ('-created',)
 
-    def get_absolute_url(self):
-        return reverse('view_paint', args=[self.pk, self.slug])
-
-    def save(self, *args, **kwargs):
-        super(PaintTries, self).save(*args, **kwargs)
-
-        ext = self.tries.name.split('.')[-1]
-        the_hex = uuid4().hex
-        initial_path = self.tries.path
-        new_path = str(settings.MEDIA_ROOT) + \
-            '\painting-tries\{}.{}'.format(the_hex, ext)
-        os.rename(initial_path, new_path)
-        self.tries = new_path
-        self.slug = the_hex
-        super(PaintTries, self).save(*args, **kwargs)
-
 
 class Folder(models.Model):
-    name = models.CharField(max_length=50, blank=False, unique=True)
+    name = models.CharField(max_length=50, blank=False)
     user = models.ForeignKey(settings.AUTH_USER_MODEL,
                              related_name='folder_owner', on_delete=models.CASCADE)
     saved_painting = models.ManyToManyField(
@@ -128,6 +155,12 @@ class Folder(models.Model):
 
     class Meta:
         ordering = ('-date_created',)
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'name'],
+                name='unique_folder_name_per_user'
+            ),
+        ]
 
 
 class FolderMember(models.Model):

@@ -6,29 +6,58 @@ from django.contrib.auth import logout, login
 from .models import CustomUser, UserFollowing, Category, Profile
 from django.contrib import messages
 from main.models import Message, Paintings
-import random
-from taggit.models import Tag
+from django.http import Http404
+# import random
+# from taggit.models import Tag
 from django.contrib.auth.decorators import login_required
-from actions.models import Action
+# from actions.models import Action
 from actions.utils import create_action
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.views.decorators.http import require_POST
 
-
+# = = = = = = = = = = = =
 # Create your views here.
+# = = = = = = = = = = = =
+
+
 def following_and_follower(request, painter):
-    all_follower = UserFollowing.objects.filter(user_to=CustomUser.objects.filter(
-        username=painter).first())
-    all_following = UserFollowing.objects.filter(user_from=CustomUser.objects.filter(
-        username=painter).first())
+    try:
+        profile_user = get_object_or_404(
+            CustomUser,
+            username=painter
+        )
+    except Http404:
+        return render(
+            request,
+            'main/404.html',
+            status=404
+        )
+
+    all_followers = (
+        UserFollowing.objects
+        .filter(user_to=profile_user)
+        .select_related('user_from', 'user_from__profile')
+    )
+
+    all_following = (
+        UserFollowing.objects
+        .filter(user_from=profile_user)
+        .select_related('user_to', 'user_to__profile')
+    )
 
     context = {
-        'users_follower': all_follower,
+        'profile_user': profile_user,
+        'users_follower': all_followers,
         'users_following': all_following,
-        'followers_count': all_follower.count(),
+        'followers_count': all_followers.count(),
         'following_count': all_following.count(),
     }
 
-    return render(request, 'users/following_and_follower.html', context)
+    return render(
+        request,
+        'users/following_and_follower.html',
+        context
+    )
 
 
 class MyLoginView(auth_views.LoginView):
@@ -50,8 +79,12 @@ def register(request):
 
 
 @login_required
+@require_POST
 def follow(request, to_follow):
-    user_to_follow = CustomUser.objects.filter(username=to_follow).first()
+    user_to_follow = get_object_or_404(
+        CustomUser,
+        username=to_follow
+    )
     if request.user in user_to_follow.followers.all():
         messages.info(request, "You are already following this user.")
     elif request.user.username == to_follow:
@@ -66,8 +99,12 @@ def follow(request, to_follow):
 
 
 @login_required
+@require_POST
 def unfollow(request, to_unfollow):
-    user_to_unfollow = CustomUser.objects.filter(username=to_unfollow).first()
+    user_to_unfollow = get_object_or_404(
+        CustomUser,
+        username=to_unfollow
+    )
     if request.user.username == to_unfollow:
         messages.info(request, "You can't unfollow yourself.")
     elif request.user not in user_to_unfollow.followers.all():
@@ -85,12 +122,32 @@ def profile_view(request):
 
 
 def painter_profile_view(request, painter):
+    try:
+        painter = get_object_or_404(
+            CustomUser,
+            username=painter
+        )
+    except Http404:
+        return render(
+            request,
+            'main/404.html',
+            status=404
+        )
+
     context = {
-        'painter': CustomUser.objects.filter(username=painter).first(),
+        'painter': painter,
     }
+
     return render(request, 'users/painter_profile.html', context)
 
 
+# def logout_view(request):
+#     logout(request)
+#     return redirect('index')
+
+
+@login_required
+@require_POST
 def logout_view(request):
     logout(request)
     return redirect('index')
@@ -111,20 +168,40 @@ def settings_view(request):
         user_update_form = UserUpdateForm(instance=request.user)
         profile_update_form = ProfileUpdateForm(instance=request.user.profile)
 
-    all_categories = [i.slug for i in Category.objects.all()]
-    picture_for_each_category = []
-    for i in range(len(all_categories)):
-        tagg = get_object_or_404(Tag, slug=all_categories[i])
-        object_list = Paintings.objects.filter(tags__in=[tagg])
-        urls = random.choice(object_list).painting.url
-        picture_for_each_category.append(urls)
+    # all_categories = [i.slug for i in Category.objects.all()]
+    # picture_for_each_category = []
+    # for i in range(len(all_categories)):
+    #     tagg = get_object_or_404(Tag, slug=all_categories[i])
+    #     object_list = Paintings.objects.filter(tags__in=[tagg])
+    #     urls = random.choice(object_list).painting.url
+    #     picture_for_each_category.append(urls)
 
-    user_categories = Profile.objects.get(user=request.user).feed_tuner.all()
+    categories = list(Category.objects.all())
+    picture_for_each_category = []
+
+    for category in categories:
+        painting = (
+            Paintings.objects
+            .filter(tags__slug=category.slug)
+            .order_by('?')
+            .first()
+        )
+
+        image_url = (
+            painting.painting.url
+            if painting and painting.painting
+            else None
+        )
+
+        picture_for_each_category.append(image_url)
+
+    # user_categories = Profile.objects.get(user=request.user).feed_tuner.all()
+
     context = {
-        'user_categories': user_categories,
+        'user_categories': request.user.profile.feed_tuner.all(),
         'cat_pictures': picture_for_each_category,
-        'categories': Category.objects.all(),
-        'cat_number': range(len(Category.objects.all())),
+        'categories': categories,
+        'cat_number': range(len(categories)),
         'user_update_form': user_update_form,
         'profile_update_form': profile_update_form,
     }
@@ -132,6 +209,7 @@ def settings_view(request):
 
 
 @login_required
+@require_POST
 def feed_tuner(request):
     selected = request.POST.getlist('category')
 
@@ -140,16 +218,24 @@ def feed_tuner(request):
 
     profile_obj = Profile.objects.get(user=request.user)
     for option in selected:
-        category_obj = Category.objects.get(name=option)
-        profile_obj.feed_tuner.add(category_obj)
+        category_obj = Category.objects.filter(name=option).first()
+        if category_obj:
+            profile_obj.feed_tuner.add(category_obj)
+
+    messages.info(
+        request,
+        "Your feed preferences have been saved successfully."
+    )
 
     return redirect('profile')
 
 
+@require_POST
 def login_demo_user(request):
     user = CustomUser.objects.get(email='demouser@gmail.com')
-    next_url = request.GET.get('next_path', None)
+    next_url = request.POST.get('next_path')
     login(request, user)
+
     if next_url is None:
         return redirect('profile')
     elif not url_has_allowed_host_and_scheme(

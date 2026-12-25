@@ -2,6 +2,16 @@ $(document).ready(function () {
   const openIcon = document.getElementById("openOrClose");
   const navMenu = document.getElementById("the-nav-menu");
 
+  function lockPageScroll() {
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+  }
+
+  function unlockPageScroll() {
+    document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
+  }
+
   const allNavbarLinks = document.querySelectorAll("#the-nav-menu a");
   let navbarLinksTotalCount = allNavbarLinks.length;
 
@@ -10,11 +20,11 @@ $(document).ready(function () {
     if (currentIcon == "fa fa-bars") {
       this.classList = "fa fa-times";
       navMenu.classList.add("active");
-      document.body.style["overflow-y"] = "hidden";
+      lockPageScroll();
     } else {
       this.classList = "fa fa-bars";
       navMenu.classList.remove("active");
-      document.body.style["overflow-y"] = "auto";
+      unlockPageScroll();
     }
   });
 
@@ -24,7 +34,7 @@ $(document).ready(function () {
     link.addEventListener("click", function () {
       openIcon.className = "fa fa-bars";
       navMenu.classList.remove("active");
-      document.body.style["overflow-y"] = "auto";
+      unlockPageScroll();
     });
   }
 

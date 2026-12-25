@@ -1,3 +1,4 @@
+from django.db import IntegrityError
 from django.shortcuts import render, redirect, get_object_or_404
 from .forms import AddPainting, AddPaintingTry
 from django.views.generic import DetailView
@@ -7,31 +8,42 @@ from django.contrib import messages as django_messages
 import random
 from django.db.models import Count
 from taggit.models import Tag
-from django.core.exceptions import PermissionDenied
+# from django.core.exceptions import PermissionDenied
 from django.contrib.auth.decorators import login_required
 import os
 from django.http import HttpResponse, Http404, HttpResponseBadRequest
 from actions.utils import create_action
 from actions.models import Action
-from django.core.mail import send_mail
-from django.conf import settings
+# from django.core.mail import send_mail
+# from django.conf import settings
+from django.views.decorators.http import require_POST
+from django.http import Http404
 
 
 # GLOBAL VARIABLES
 # no_category_selected = []
 # auth_all_painting = []
-all_similar_paintings = []
-all_actions = []
+# all_similar_paintings = []
+# all_actions = []
 
 
+# = = = = = = = = = = = = = =
 # Ajax requests starts here
+# = = = = = = = = = = = = = =
 
 
+@login_required
 def notification_fetch(request):
-    each_load = request.GET.get('each_load')
-    start_from = request.GET.get('start_from')
+    try:
+        each_load = max(1, int(request.GET.get('each_load', 15)))
+        start_from = max(0, int(request.GET.get('start_from', 0)))
+    except (TypeError, ValueError):
+        return HttpResponseBadRequest("Invalid pagination parameters.")
 
-    actions = all_actions[int(start_from):int(start_from) + int(each_load)]
+    actions = Action.objects.filter(
+        action_for=request.user
+    )[start_from:start_from + each_load]
+
     context = {
         'actions': actions,
     }
@@ -39,41 +51,38 @@ def notification_fetch(request):
     return render(request, 'main/more_notifications.html', context)
 
 
-def similar_fetch(request, pk, paint):
-    each_load = request.GET.get('each_load')
-    start_from = request.GET.get('start_from')
+def get_similar_paintings(painting):
+    painting_tag_ids = painting.tags.values_list('id', flat=True)
 
-    similar_paintings = all_similar_paintings[int(
-        start_from):int(start_from) + int(each_load)]
+    return (
+        Paintings.objects
+        .filter(tags__in=painting_tag_ids)
+        .exclude(id=painting.id)
+        .annotate(same_tags=Count('tags', distinct=True))
+        .order_by('-same_tags', '-date_painted')
+        .distinct()
+    )
+
+
+def similar_fetch(request, pk, paint):
+    try:
+        each_load = max(1, int(request.GET.get('each_load', 5)))
+        start_from = max(0, int(request.GET.get('start_from', 0)))
+    except (TypeError, ValueError):
+        return HttpResponseBadRequest("Invalid pagination parameters.")
+
+    painting = get_object_or_404(Paintings, pk=pk, slug=paint)
+
+    similar_paintings = get_similar_paintings(painting)[
+        start_from:start_from + each_load
+    ]
+
     context = {
         'similar_paintings': similar_paintings,
     }
 
     return render(request, 'main/similar_paintings.html', context)
 
-
-# def category_fetch(request):
-#     each_load = request.GET.get('each_load')
-#     start_from = request.GET.get('start_from')
-
-#     if request.user.is_authenticated:
-#         logged_user = Profile.objects.get(user=request.user).feed_tuner.all()
-#         all_slugs = [i.slug for i in logged_user]
-#         if not all_slugs:
-#             painting_list = no_category_selected[int(
-#                 start_from):int(start_from) + int(each_load)]
-#         else:
-#             painting_list = auth_all_painting[int(
-#                 start_from):int(start_from) + int(each_load)]
-#     else:
-#         painting_list = no_category_selected[int(
-#             start_from):int(start_from) + int(each_load)]
-
-#     context = {
-#         'object_list': painting_list,
-#     }
-
-#     return render(request, 'main/more_index_pics.html', context)
 
 def category_fetch(request):
     try:
@@ -105,18 +114,31 @@ def category_fetch(request):
     return render(request, 'main/more_index_pics.html', context)
 
 
+@login_required
+@require_POST
 def mark_single_as_read(request):
-    notif_id = request.GET.get('notif_id')
-    get_notif = Action.objects.get(id=notif_id)
+    notif_id = request.POST.get('notif_id')
+
+    get_notif = get_object_or_404(
+        Action,
+        id=notif_id,
+        action_for=request.user
+    )
+
     get_notif.read = True
-    get_notif.save()
+    get_notif.save(update_fields=['read'])
+
     return HttpResponse('Success')
 
 
+@login_required
+@require_POST
 def mark_all_as_read(request):
-    for notifications in all_actions:
-        notifications.read = True
-        notifications.save()
+    Action.objects.filter(
+        action_for=request.user,
+        read=False
+    ).update(read=True)
+
     return HttpResponse('Success')
 
 
@@ -203,43 +225,38 @@ def about(request):
 
 
 def contact(request):
-    if request.method == 'POST':
-        subject = request.POST.get('subject')
-        email = request.POST.get('email')
-        message = request.POST.get('message')
-
-        intro_and_message = f"Hello!\n\n {message}\n\n" + \
-            f"Reach me here: {email}"
-
-        try:
-            send_mail(subject, intro_and_message, email,
-                      [settings.EMAIL_HOST_USER], fail_silently=False)
-            django_messages.success(request, 'Message sent successfully')
-        except Exception as e:
-            django_messages.error(request, 'Message not sent. Try again.')
-
-        return redirect('contact')
-
     return render(request, 'main/contact.html')
 
 
 @login_required
+@require_POST
 def delete_message(request, message_id):
-    single_message = Message.objects.get(id=message_id)
-    if single_message.recepient == request.user:
-        single_message.delete()
+    single_message = get_object_or_404(
+        Message,
+        id=message_id,
+        recepient=request.user
+    )
+    single_message.delete()
     return redirect('view_messages')
 
 
 @login_required
 def show_message(request, message_id):
-    get_message = Message.objects.get(id=message_id)
-    if request.user == get_message.recepient:
-        get_message = Message.objects.get(id=message_id)
-        get_message.read = True
-        get_message.save()
-    else:
-        raise PermissionDenied
+    try:
+        get_message = get_object_or_404(
+            Message,
+            id=message_id,
+            recepient=request.user
+        )
+    except Http404:
+        return render(
+            request,
+            'main/404.html',
+            status=404
+        )
+
+    get_message.read = True
+    get_message.save()
 
     context = {
         'single_message': get_message,
@@ -248,25 +265,46 @@ def show_message(request, message_id):
 
 
 @login_required
+@require_POST
 def send_message(request):
     receiver = request.POST.get('painter_name')
     message = request.POST.get('message')
     subject = request.POST.get('subject')
-    try:
-        painter = CustomUser.objects.filter(username=receiver).first()
-        Message.objects.create(sender=request.user,
-                               recepient=painter, message=message, subject=subject)
-        django_messages.success(request, "Message sent successfully.")
-        return redirect('painter_profile', painter=receiver)
-    except:
-        django_messages.error(request, "Message not sent successfully.")
-        return redirect('profile')
+    # try:
+    #     painter = get_object_or_404(
+    #         CustomUser,
+    #         username=receiver
+    #     )
+
+    #     Message.objects.create(
+    #         sender=request.user,
+    #         recepient=painter,
+    #         message=message,
+    #         subject=subject
+    #     )
+    #     django_messages.success(request, "Message sent successfully.")
+    #     return redirect('painter_profile', painter=receiver)
+    # except:
+    #     django_messages.error(request, "Message not sent successfully.")
+    #     return redirect('profile')
+
+    painter = get_object_or_404(
+        CustomUser,
+        username=receiver
+    )
+
+    Message.objects.create(
+        sender=request.user,
+        recepient=painter,
+        message=message,
+        subject=subject
+    )
+    django_messages.success(request, "Message sent successfully.")
+    return redirect('painter_profile', painter=receiver)
 
 
 @login_required
 def notifications(request):
-    global all_actions
-    all_actions = Action.objects.filter(action_for=request.user)
     return render(request, 'main/notifications.html')
 
 
@@ -280,8 +318,12 @@ def view_messages(request):
 
 
 @login_required
+@require_POST
 def add_comment(request):
-    get_painting = Paintings.objects.get(id=request.POST.get('painting_id'))
+    get_painting = get_object_or_404(
+        Paintings,
+        id=request.POST.get('painting_id')
+    )
     get_comment = request.POST.get('comment')
     new_comment = Comment(painting=get_painting, body=get_comment,
                           commenter=request.user)
@@ -296,38 +338,48 @@ def add_comment(request):
                     paint=get_painting.slug)
 
 
+# class PaintingDetailView(DetailView):
+#     model = Paintings
+#     template_name = 'main/view_paint.html'
+
+#     def get_context_data(self, **kwargs):
+#         context = super().get_context_data(**kwargs)
+#         similar_paintings = get_similar_paintings(self.object)
+#         context['has_similar_paintings'] = similar_paintings.exists()
+#         context['form'] = AddPaintingTry()
+#         return context
+
+
 class PaintingDetailView(DetailView):
     model = Paintings
     template_name = 'main/view_paint.html'
 
+    def dispatch(self, request, *args, **kwargs):
+        try:
+            return super().dispatch(request, *args, **kwargs)
+        except Http404:
+            return render(
+                request,
+                'main/404.html',
+                status=404
+            )
+
     def get_context_data(self, **kwargs):
-        global all_similar_paintings
         context = super().get_context_data(**kwargs)
-
-        get_painting = context.get('paintings').id
-
-        queryset = Paintings.objects.get(id=get_painting)
-        painting_tag = queryset.tags.values_list('id', flat=True)
-        similar_paintings = Paintings.objects.filter(
-            tags__in=painting_tag).exclude(id=get_painting)
-        similar_paintings = similar_paintings.annotate(
-            same_tags=Count('tags')).order_by(
-                '-same_tags', '-date_painted'
-        )
-
-        all_similar_paintings = list(similar_paintings)
-        random.shuffle(all_similar_paintings)
-
-        context['similar_paintings'] = all_similar_paintings
+        similar_paintings = get_similar_paintings(self.object)
+        context['has_similar_paintings'] = similar_paintings.exists()
         context['form'] = AddPaintingTry()
-
         return context
 
 
 @login_required
+@require_POST
 def add_paint_try(request):
     get_redirect = request.POST.get('redir')
-    redirect_to = Paintings.objects.get(id=get_redirect)
+    redirect_to = get_object_or_404(
+        Paintings,
+        id=get_redirect
+    )
     form = AddPaintingTry(request.POST, request.FILES)
     if request.method == 'POST':
         if form.is_valid():
@@ -349,59 +401,119 @@ def view_folders(request):
 
 
 def download_painting(request, paint_pk):
-    paint_image = Paintings.objects.get(id=paint_pk)
+    try:
+        paint_image = get_object_or_404(
+            Paintings,
+            id=paint_pk
+        )
+    except Http404:
+        return render(
+            request,
+            'main/404.html',
+            status=404
+        )
+
     file_path = paint_image.painting.path
 
     # To view image before download like artstation use this...
     # response = FileResponse(open(file_path, 'rb'))
     # return response
 
-    # To download directly to computer
     if os.path.exists(file_path):
         with open(file_path, 'rb') as fh:
             response = HttpResponse(
-                fh.read(), content_type="application/vnd.ms-excel")
-            response['Content-Disposition'] = 'inline; filename=' + \
-                os.path.basename(file_path)
+                fh.read(),
+                content_type="application/vnd.ms-excel"
+            )
+            response['Content-Disposition'] = (
+                'inline; filename=' + os.path.basename(file_path)
+            )
             return response
-    raise Http404
+
+    return render(
+        request,
+        'main/404.html',
+        status=404
+    )
 
 
 @login_required
 def folder_content(request, folder):
-    folder_pics = Folder.objects.get(id=folder, user=request.user)
+    try:
+        folder_pics = get_object_or_404(
+            Folder,
+            id=folder,
+            user=request.user
+        )
+    except Http404:
+        return render(
+            request,
+            'main/404.html',
+            status=404
+        )
+
     context = {
-        'folder_pics': folder_pics.saved_painting.all().order_by('foldermember'),
+        # 'folder_pics': folder_pics.saved_painting.all().order_by('foldermember'),
+        'folder_pics': folder_pics.saved_painting.all(),
         'folder_name': folder_pics.name,
         'folder_id': folder_pics.id,
     }
+
     return render(request, 'main/folder_content.html', context)
 
 
 @login_required
+@require_POST
 def delete_folder(request, folder_pk):
-    folder = Folder.objects.get(id=folder_pk)
-    if folder.user == request.user:
-        folder.delete()
+    folder = get_object_or_404(
+        Folder,
+        id=folder_pk,
+        user=request.user
+    )
+    folder.delete()
     return redirect('view_folders')
 
 
+# @login_required
+# @require_POST
+# def delete_folder_paint(request, folder_id, paint_pk):
+#     painting = Paintings.objects.get(id=paint_pk)
+#     folder = Folder.objects.get(id=folder_id, user=request.user)
+#     if folder.user == request.user:
+#         folder.saved_painting.remove(painting)
+
+#     return redirect('folder_content', folder_id)
+
 @login_required
+@require_POST
 def delete_folder_paint(request, folder_id, paint_pk):
-    painting = Paintings.objects.get(id=paint_pk)
-    folder = Folder.objects.get(id=folder_id, user=request.user)
-    if folder.user == request.user:
-        folder.saved_painting.remove(painting)
+    folder = get_object_or_404(
+        Folder,
+        id=folder_id,
+        user=request.user
+    )
+
+    painting = get_object_or_404(
+        Paintings,
+        id=paint_pk,
+        foldermember__folder=folder
+    )
+
+    folder.saved_painting.remove(painting)
 
     return redirect('folder_content', folder_id)
 
 
 @login_required
 def save_to_folder(request, paint_pk):
-    redirect_to = Paintings.objects.get(id=paint_pk)
+    redirect_to = get_object_or_404(Paintings, id=paint_pk)
     if request.method == 'POST':
         folder_name = request.POST.get('folder')
-        folder = Folder.objects.get(name=folder_name, user=request.user)
+        folder = get_object_or_404(
+            Folder,
+            name=folder_name,
+            user=request.user
+        )
         folder.saved_painting.add(redirect_to)
 
         django_messages.success(request, 'Paint saved successfully')
@@ -416,14 +528,51 @@ def save_to_folder(request, paint_pk):
 
 
 @login_required
+@require_POST
 def create_folder(request):
     paint_pk = request.POST.get('paint_id')
     name = request.POST.get('name')
+
     if name:
-        Folder.objects.create(user=request.user, name=name)
+        try:
+            folder = Folder.objects.create(
+                user=request.user,
+                name=name
+            )
+
+            if paint_pk:
+                painting = get_object_or_404(Paintings, id=paint_pk)
+                folder.saved_painting.add(painting)
+
+                django_messages.success(
+                    request,
+                    'Collection created and painting saved successfully.'
+                )
+
+                return redirect(
+                    'view_paint',
+                    pk=painting.id,
+                    paint=painting.slug
+                )
+
+            django_messages.success(
+                request,
+                'Collection created successfully.'
+            )
+
+        except IntegrityError:
+            django_messages.info(
+                request,
+                'A folder with this name already exists.'
+            )
+
     else:
-        django_messages.warning(request, 'Empty folder name is not allowed')
-    return redirect('save_paint', paint_pk)
+        django_messages.warning(
+            request,
+            'Empty folder name is not allowed'
+        )
+
+    return redirect('view_folders')
 
 
 @login_required
@@ -445,3 +594,7 @@ def add_painting(request):
         'form': form,
     }
     return render(request, 'main/add_paint.html', context)
+
+
+def custom_404(request, exception):
+    return render(request, 'main/404.html', status=404)

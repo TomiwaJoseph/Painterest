@@ -1,41 +1,85 @@
 {% extends 'main/base.html' %}
 {% block title %}Painterest | Profile{% endblock %}
+
 {% block content %}
 
-<div class="row mb-5">
-  <div class="col-md-7 col-lg-5 mx-auto my-auto text-center profil_col" data-aos="fade-up" data-aos-delay="200"
-    data-aos-duration="1000">
-    <div class="content-section bg-light pt-4 pb-4 profile_bcg">
-      {% if user.profile.image.name == '90a70ab564f045a48488cd440f3b56e4-dp.jpg' %}
-      <div class="change_badge mx-auto">{{ user.username.0 }}</div>
-      {% else %}
-      <img class="rounded-circle account-img" src="{{ user.profile.image.url }}" />
-      {% endif %}
+<div class="my-profile-page">
 
+  <div class="my-profile-header">
+    <div class="my-profile-heading">
+      <span class="my-profile-eyebrow">MY PROFILE</span>
       <h1>{{ user.username }}</h1>
-      <h5>{{ user.email }}</h5>
-
-      <a href="{% url 'following_and_follower' user %}" class="category follow mt-2">Followers
-        <span class="badge bg-dark text-light">{{ user.followers.all.count }}</span>
-      </a>
-      <a href="{% url 'following_and_follower' user %}" class="category follow mt-2">Following
-        <span class="badge bg-dark text-light">{{ user.following.all.count }}</span>
-      </a>
-      <hr />
-
-      {% if user.profile.about %}
-      <h4 class="text-danger">About</h4>
-      <hr />
-      <h5 id="prof_about">{{ user.profile.about }}</h5>
-      <hr />
-      {% endif%}
-      {% if user.profile.website_url %}
-      <a href="{{ user.profile.website_url }}" target="blank" id="web_url"
-        class="text-danger">{{ user.profile.website_url }}</a>
-      {% endif%}
-      <a href="{% url 'settings' %}" class="d-block category mt-3">Edit your profile here</a>
+      <p>Manage your profile and see how others view your account.</p>
     </div>
+
+    <a href="{% url 'settings' %}" class="my-profile-edit-btn">
+      <i class="fa fa-pencil"></i>
+      Edit profile
+    </a>
   </div>
+
+  <div class="my-profile-card">
+
+    <div class="my-profile-main">
+
+      <div class="my-profile-avatar">
+        {% if user.profile.image.name == '90a70ab564f045a48488cd440f3b56e4-dp.jpg' %}
+          <div class="my-profile-initial">
+            {{ user.username.0|upper }}
+          </div>
+        {% else %}
+          <img
+            src="{{ user.profile.image.url }}"
+            alt="{{ user.username }}"
+          />
+        {% endif %}
+      </div>
+
+      <div class="my-profile-identity">
+        <h2>{{ user.username }}</h2>
+        <p>{{ user.email }}</p>
+      </div>
+
+    </div>
+
+    <div class="my-profile-stats">
+
+      <a href="{% url 'following_and_follower' user %}" class="my-profile-stat">
+        <strong>{{ user.followers.all.count }}</strong>
+        <span>Followers</span>
+      </a>
+
+      <a href="{% url 'following_and_follower' user %}" class="my-profile-stat">
+        <strong>{{ user.following.all.count }}</strong>
+        <span>Following</span>
+      </a>
+
+    </div>
+
+    {% if user.profile.about %}
+      <div class="my-profile-section">
+        <span class="my-profile-label">ABOUT</span>
+        <p>{{ user.profile.about }}</p>
+      </div>
+    {% endif %}
+
+    {% if user.profile.website_url %}
+      <div class="my-profile-section">
+        <span class="my-profile-label">WEBSITE</span>
+        <a
+          href="{{ user.profile.website_url }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="my-profile-website"
+        >
+          {{ user.profile.website_url }}
+          <i class="fa fa-external-link"></i>
+        </a>
+      </div>
+    {% endif %}
+
+  </div>
+
 </div>
 
 {% endblock %}

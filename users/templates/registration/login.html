@@ -7,7 +7,7 @@
 
 {% block content %}
 
-<div class="row" data-aos="zoom-out" data-aos-delay="200" data-aos-duration="1000">
+{% comment %} <div class="row" data-aos="zoom-out" data-aos-delay="200" data-aos-duration="1000">
     <div class="col-md-4 mx-auto my-auto text-center login_col">
         <h2>Log In</h2>
         <hr>
@@ -50,6 +50,67 @@
             </div>
         </div>
     </div>
+</div> {% endcomment %}
+
+<div class="auth-page">
+
+    <div class="auth-card" data-aos="zoom-out" data-aos-delay="150" data-aos-duration="700">
+
+        <div class="auth-header">
+            <span class="auth-eyebrow">WELCOME BACK</span>
+            <h1>Log in to Painterest</h1>
+            <p>Continue discovering and saving artwork you love.</p>
+        </div>
+
+        {% if form.errors %}
+            <div class="auth-errors">
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <div>{{ error|escape }}</div>
+                    {% endfor %}
+                {% endfor %}
+
+                {% for error in form.non_field_errors %}
+                    <div>{{ error|escape }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST" class="auth-form">
+            {% csrf_token %}
+
+            {{ form|crispy }}
+
+            <button class="auth-primary-button" type="submit">
+                Log In
+            </button>
+        </form>
+
+        <div class="auth-divider">
+            <span>or</span>
+        </div>
+
+        {% comment %} <a
+            href="{% url 'login_demo_user' %}?next_path={{ request.GET.next }}"
+            class="auth-demo-button">
+            Continue as Demo User
+        </a> {% endcomment %}
+
+        <form method="POST" action="{% url 'login_demo_user' %}">
+            {% csrf_token %}
+            <input type="hidden" name="next_path" value="{{ request.GET.next }}">
+            <button type="submit" class="auth-demo-button">
+                Continue as Demo User
+            </button>
+        </form>
+
+        <div class="auth-switch">
+            <span>Don't have an account?</span>
+            <a href="{% url 'register' %}">Sign Up</a>
+        </div>
+
+    </div>
+
 </div>
 
 {% endblock %}

@@ -6,30 +6,33 @@
 
 {% block content %}
 
-<div class="row" data-aos="zoom-out" data-aos-delay="200" data-aos-duration="1000">
-    <div class="col-md-4 mx-auto my-auto text-center register_col">
-        <h2>Sign Up</h2>
-        <hr>
-    </div>
-</div>
+<div class="auth-page">
 
-<div class="row">
-    <div class="col-md-5 col-lg-4 mx-auto my-auto" id="reg_cat" data-aos="zoom-out" data-aos-delay="200" data-aos-duration="1000">
-        <div class="content-section mt-1 bg-light">
-            <form method="POST">
-                {% csrf_token %}
-                {{ form | crispy }}
-                <div class="form-group">
-                    <button class="btn btn-outline-info log" type="submit">Sign Up</button>
-                </div>
-            </form>
-            <div class="mt-3 mb-2">
-                <small class="text-muted">
-                    Have An Account? <a class="category" href="{% url 'login' %}">Sign In</a>
-                </small>
-            </div>
+    <div class="auth-card" data-aos="zoom-out" data-aos-delay="150" data-aos-duration="700">
+
+        <div class="auth-header">
+            <span class="auth-eyebrow">JOIN PAINTEREST</span>
+            <h1>Create your account</h1>
+            <p>Share your artwork and discover paintings from other artists.</p>
         </div>
+
+        <form method="POST" class="auth-form">
+            {% csrf_token %}
+
+            {{ form|crispy }}
+
+            <button class="auth-primary-button" type="submit">
+                Sign Up
+            </button>
+        </form>
+
+        <div class="auth-switch">
+            <span>Already have an account?</span>
+            <a href="{% url 'login' %}">Log In</a>
+        </div>
+
     </div>
+
 </div>
 
 {% endblock %}
