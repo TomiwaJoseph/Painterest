@@ -123,6 +123,12 @@ class UserFollowing(models.Model):
 
     class Meta:
         ordering = ('-created',)
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user_from', 'user_to'],
+                name='unique_user_following',
+            ),
+        ]
 
     def __str__(self):
         return '{} follows {}'.format(self.user_from,
@@ -130,5 +136,9 @@ class UserFollowing(models.Model):
 
 
 CustomUser.add_to_class('following',
-                        models.ManyToManyField('self', through=UserFollowing,
-                                               related_name='followers', symmetrical=False))
+                        models.ManyToManyField(
+                            'self',
+                            through=UserFollowing,
+                            related_name='followers',
+                            symmetrical=False
+                        ))

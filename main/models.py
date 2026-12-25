@@ -172,3 +172,9 @@ class FolderMember(models.Model):
 
     class Meta:
         ordering = ('-date_added',)
+        constraints = [
+            models.UniqueConstraint(
+                fields=['folder', 'painting'],
+                name='unique_painting_per_folder',
+            ),
+        ]

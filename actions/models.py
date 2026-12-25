@@ -18,8 +18,11 @@ class Action(models.Model):
     target = GenericForeignKey('target_ct', 'target_id')
     created = models.DateTimeField(auto_now_add=True,
                                    db_index=True)
-    action_for = models.ForeignKey(settings.AUTH_USER_MODEL,
-                                   related_name='user_notif', on_delete=models.CASCADE, default=CustomUser.objects.get(id=1).id)
+    action_for = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        related_name='user_notif',
+        on_delete=models.CASCADE
+    )
     read = models.BooleanField(default=False)
 
     class Meta:
