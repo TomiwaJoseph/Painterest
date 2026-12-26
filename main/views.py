@@ -550,8 +550,11 @@ def add_painting(request):
             new_paint = form.save(commit=False)
             new_paint.adder = request.user
             new_paint.save()
+            form.save_m2m()
+
             all_followers = UserFollowing.objects.filter(user_to=CustomUser.objects.filter(
                 username=request.user.username).first())
+
             for user in all_followers:
                 create_action(request.user, 'added', new_paint, user.user_from)
             return redirect(new_paint.get_absolute_url())

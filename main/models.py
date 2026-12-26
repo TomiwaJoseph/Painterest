@@ -3,7 +3,7 @@ from django.conf import settings
 from django.urls import reverse
 from taggit.managers import TaggableManager
 from io import BytesIO
-from django.core.files.uploadedfile import InMemoryUploadedFile
+from django.core.files.uploadedfile import InMemoryUploadedFile, UploadedFile
 from PIL import Image
 from django.db import models
 
@@ -29,32 +29,44 @@ class Paintings(models.Model):
         return reverse('view_paint', args=[self.pk, self.slug])
 
     def save(self, *args, **kwargs):
-        img = Image.open(self.painting)
+        # Only process the image when a new image has actually been uploaded.
+        new_image = isinstance(
+            getattr(self.painting, '_file', None), UploadedFile)
 
-        if img.mode in ('RGBA', 'LA', 'P'):
-            background = Image.new('RGB', img.size, 'white')
-            if img.mode == 'P':
-                img = img.convert('RGBA')
-            background.paste(img, mask=img.getchannel('A'))
-            img = background
-        else:
-            img = img.convert('RGB')
+        if new_image:
+            img = Image.open(self.painting)
 
-        output = BytesIO()
-        img.save(output, format='JPEG', quality=95, optimize=True)
-        output.seek(0)
+            if img.mode in ('RGBA', 'LA', 'P'):
+                background = Image.new('RGB', img.size, 'white')
+                if img.mode == 'P':
+                    img = img.convert('RGBA')
+                background.paste(img, mask=img.getchannel('A'))
+                img = background
+            else:
+                img = img.convert('RGB')
 
-        the_hex = uuid4().hex
-        self.slug = the_hex
+            output = BytesIO()
+            img.save(output, format='JPEG', quality=95, optimize=True)
+            output.seek(0)
 
-        self.painting = InMemoryUploadedFile(
-            output,
-            'ImageField',
-            f'{the_hex}.jpg',
-            'image/jpeg',
-            output.getbuffer().nbytes,
-            None
-        )
+            # Only generate a slug for a new painting.
+            if not self.pk:
+                self.slug = uuid4().hex
+
+            image_name = f'{self.slug}.jpg'
+
+            self.painting = InMemoryUploadedFile(
+                output,
+                'ImageField',
+                image_name,
+                'image/jpeg',
+                output.getbuffer().nbytes,
+                None
+            )
+
+        elif not self.pk and self.painting:
+            # Safety fallback for a new painting.
+            self.slug = uuid4().hex
 
         super().save(*args, **kwargs)
 

@@ -807,9 +807,10 @@
     width: 40% !important;
     display: block;
   }
-  /* #painting_container {
-    margin-top: -25px;
-  } */
+  .add {
+    width: 48px;
+    height: 48px;
+  }
   .collections-page {
     padding: 0 15px;
   }
